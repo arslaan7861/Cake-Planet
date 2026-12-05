@@ -1,0 +1,657 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>WEB - Customer - 03 - Product Listing Page (PLP)</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#fdf9f1","secondary-fixed":"#bdeec6","inverse-primary":"#ffb2ba","surface-container":"#f1ede6","on-secondary":"#ffffff","on-secondary-fixed-variant":"#244f32","primary":"#971739","primary-container":"#b8324f","background":"#fdf9f1","on-surface-variant":"#584143","tertiary":"#664800","surface-tint":"#af2b49","outline":"#8b7073","inverse-surface":"#31302b","on-tertiary-fixed-variant":"#5e4200","error-container":"#ffdad6","primary-fixed-dim":"#ffb2ba","surface-container-high":"#ece8e0","on-background":"#1c1c17","surface-variant":"#e6e2da","secondary":"#3c6848","on-tertiary-fixed":"#271900","on-tertiary-container":"#ffdfaa","on-primary-container":"#ffdbdd","on-primary":"#ffffff","on-primary-fixed-variant":"#8e0d32","outline-variant":"#dfbfc1","on-surface":"#1c1c17","secondary-container":"#bdeec6","tertiary-container":"#855e00","inverse-on-surface":"#f4f0e8","on-primary-fixed":"#400011","surface-container-highest":"#e6e2da","on-secondary-container":"#426e4e","surface-bright":"#fdf9f1","surface-container-low":"#f7f3eb","error":"#ba1a1a","tertiary-fixed-dim":"#f2be5e","on-secondary-fixed":"#00210d","primary-fixed":"#ffd9dc","on-tertiary":"#ffffff","tertiary-fixed":"#ffdea8","secondary-fixed-dim":"#a2d2ab","surface-container-lowest":"#ffffff","on-error":"#ffffff","surface-dim":"#dddad2","on-error-container":"#93000a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-md":"1rem","margin":"3rem","space-xl":"2.5rem","gutter":"1.5rem","margin-mobile":"1.25rem","space-xs":"0.25rem","gutter-mobile":"1rem","space-lg":"1.5rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"display-md":["Playfair Display"],"price-numeral":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg":["Playfair Display"],"headline-lg":["Playfair Display"],"body-sm":["Plus Jakarta Sans"],"headline-md":["Playfair Display"],"label-md":["Plus Jakarta Sans"],"display-lg-mobile":["Playfair Display"],"headline-sm":["Playfair Display"],"body-md":["Plus Jakarta Sans"],"display-md-mobile":["Playfair Display"],"title-md":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"]},fontSize:{"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.08em","fontWeight":"700"}],"display-md":["44px",{"lineHeight":"52px","letterSpacing":"-0.015em","fontWeight":"600"}],"price-numeral":["22px",{"lineHeight":"28px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["17px",{"lineHeight":"26px","fontWeight":"400"}],"display-lg":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["26px",{"lineHeight":"34px","fontWeight":"500"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.04em","fontWeight":"600"}],"display-lg-mobile":["38px",{"lineHeight":"46px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["22px",{"lineHeight":"28px","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-md-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["18px",{"lineHeight":"26px","fontWeight":"600"}],"title-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-28 max-w-[1360px] mx-auto px-margin-mobile lg:px-margin flex flex-col justify-between py-space-xs"><div class="flex items-center justify-between gap-space-md h-16"><div class="flex items-center gap-space-lg flex-shrink-0"><a class="flex items-center gap-space-sm group" data-path="dynamic-city-homepage-mumbai" href="#"><img alt="Cake Planet Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YuPiJwcWDCnFKfg-8-FYomsdTYKKiUZ8w5-rvvzOckORsRd5O64n3lXr-a1yJCVNAGEievlSK0a8MfqVaaoPgRn2qChZ7ojj-kFiAQ-9C2l1Ypq9nh_Wlm60JyRYthIDABRp-EB42OABRItEx-bHMMo1pFQHq1tGOPWvsub0_t3z09ZJZ9md7_pk4gvZoYEKYh-PVp7cE-I1jRPywFFfV0mDBIp-K2nbM3QlqHw"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">Cake Planet</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Haute Pâtisserie &amp; Atelier</span></div></a><button class="hidden xl:flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-all duration-200 text-left cursor-pointer"><span class="material-symbols-outlined text-[18px] text-primary">pin_drop</span><div class="flex flex-col"><span class="font-label-sm text-[10px] uppercase text-on-surface-variant leading-none">Delivering to</span><span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-0.5 leading-tight">Mumbai, Bandra West <span class="text-primary text-[11px] font-normal underline ml-1">Change</span><span class="material-symbols-outlined text-[16px]">expand_more</span></span></div></button></div><div class="flex-1 max-w-lg mx-space-md hidden md:block"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none text-[20px]">search</span><input class="w-full h-11 pl-10 pr-space-md rounded-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 shadow-[inset_0_1px_3px_rgba(69,52,41,0.06)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search Belgian truffle, croissants, macarons, custom cakes..." type="text"></div></div><div class="flex items-center gap-space-md flex-shrink-0"><label class="hidden lg:flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-secondary-container/40 cursor-pointer transition-colors"><span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span><span class="font-label-md text-label-md text-on-secondary-container whitespace-nowrap">100% Eggless</span><input class="sr-only peer" type="checkbox"><div class="w-8 h-4.5 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-secondary after:border-surface after:border after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-secondary-fixed relative"></div></label><div class="flex items-center gap-space-xs"><button class="hidden sm:flex items-center gap-1 px-space-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors"><span class="font-semibold">₹ INR</span><span class="text-[11px] text-on-surface-variant">(Mumbai)</span></button><a class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="curated-wishlist" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span></a><a class="flex items-center gap-space-xs px-space-md h-10 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" data-path="cart-and-checkout" href="#"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="hidden sm:inline font-price-numeral text-[13px]">2 items • ₹1,498</span></a><div class="flex items-center ml-space-xs pl-space-xs"><a class="block rounded-full ring-2 ring-primary/20 hover:ring-primary transition-all" data-path="atelier-concierge" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQz2wOJZkAbCv3-jUFw33LAJEIxTLoFrUouxJ-4cjoZimurqNH2xN2dSgb7Ax5epuL_1kr4b6JvRvhfwJaAQwuf0hL0QSGG_hEqKeg9c6QREK1JtxSg2_dkZGbF--m1q-9_E0NryGrb2SQiKvHkDZGme5VvFrIndjyvqBvmMN8OEKbiovR9L7PwQGetHvpx89cved45XLAkUK1lXBmaPlce6Bv3AzKduNnKAhg_uU"></a></div></div></div></div><nav class="flex items-center justify-between overflow-x-auto h-10 -mx-margin-mobile px-margin-mobile lg:-mx-margin lg:px-margin gap-space-lg" data-active-classes="text-primary font-bold border-b-2 border-primary"><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="dynamic-city-homepage-mumbai" href="#">Home</a><a aria-current="page" class="whitespace-nowrap pb-1 transition-colors text-primary font-bold border-b-2 border-primary" data-path="celebration-cakes" href="#">Celebration Cakes</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">Designer Tiers</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="product-detail-customizer" href="#">Fresh Pastries &amp; Slices</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">Macarons &amp; Cookies</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">Live Order Tracking</a></nav></div></header><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Utility Context / City Breadcrumb Bar -->
+<section class="w-full bg-surface-container-low/70 py-space-sm">
+<div class="max-w-[1360px] mx-auto px-margin-mobile lg:px-margin flex flex-wrap items-center justify-between gap-space-sm">
+<nav aria-label="Breadcrumbs" class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">All Cakes</a>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<span class="text-on-surface font-semibold">Celebration Cakes in Mumbai</span>
+</nav>
+<div class="hidden sm:flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          Bandra Central Atelier: Baking Fresh Now
+        </span>
+<span class="text-outline-variant">•</span>
+<span>Average delivery: 42 mins in Bandra, Khar, Juhu</span>
+</div>
+</div>
+</section>
+<!-- Editorial Collection Header -->
+<section class="w-full bg-surface pt-space-lg pb-space-md">
+<div class="max-w-[1360px] mx-auto px-margin-mobile lg:px-margin">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pb-space-lg">
+<div class="max-w-3xl space-y-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Mumbai Atelier Collection</span>
+<span class="inline-flex items-center px-3 py-0.5 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">
+              Showing 42 handcrafted cakes
+            </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:font-display-md md:text-display-md text-on-surface tracking-tight">
+            Celebration Cakes in Mumbai
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl pt-1">
+            Hand-spun sponges, single-origin chocolate ganaches, and fresh farm berry compotes baked fresh in our Bandra master kitchen.
+          </p>
+</div>
+<!-- Sort & View Controls -->
+<div class="flex items-center gap-space-md flex-shrink-0 self-start lg:self-end">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-full shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Sort:</span>
+<div class="relative">
+<select class="appearance-none bg-transparent pr-6 font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer" id="sortSelector">
+<option selected="" value="recommended">Chef's Recommendation</option>
+<option value="price-asc">Price: Low to High</option>
+<option value="popularity">Popularity &amp; Ratings</option>
+<option value="fastest">Fastest Delivery (45m)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- View Grid Toggle -->
+<div class="hidden md:flex items-center bg-surface-container-low p-1 rounded-full">
+<button class="w-9 h-9 rounded-full flex items-center justify-center bg-surface-container-lowest text-primary shadow-sm transition-all" id="view3ColBtn" title="3-Column View">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all" id="view4ColBtn" title="Dense 4-Column View">
+<span class="material-symbols-outlined text-[20px]">view_comfy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Catalog Area: Sticky Sidebar + Product Grid -->
+<section class="w-full pb-space-xl">
+<div class="max-w-[1360px] mx-auto px-margin-mobile lg:px-margin flex flex-col lg:flex-row gap-space-xl items-start">
+<!-- Sticky Filter Sidebar (Desktop 288px / w-72) -->
+<aside class="w-full lg:w-72 flex-shrink-0 lg:sticky lg:top-36 space-y-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-lg">
+<!-- Sidebar Header & Quick Reset -->
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Refine Selection</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:text-primary-container uppercase tracking-wider font-bold transition-colors" id="resetFiltersBtn">
+              Reset All
+            </button>
+</div>
+<!-- Active Filter Micro Pills -->
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              100% Eggless
+              <button aria-label="Remove filter" class="hover:text-primary ml-1"><span class="material-symbols-outlined text-[13px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+              Mumbai Central
+              <button aria-label="Remove filter" class="hover:text-primary ml-1"><span class="material-symbols-outlined text-[13px]">close</span></button>
+</span>
+</div>
+<!-- Section 1: Dietary Preference -->
+<div class="space-y-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold block mb-1">
+              Dietary Preference
+            </span>
+<div class="space-y-2">
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-secondary-container/30 hover:bg-secondary-container/50 cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+<span class="font-label-md text-label-md text-on-secondary-container font-semibold">100% Eggless (Pure Veg)</span>
+</div>
+<input checked="" class="w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim inline-block"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Contains Whole Egg</span>
+</div>
+<input class="w-4 h-4 rounded accent-primary cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline inline-block"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Gluten-Sensitive Atelier</span>
+</div>
+<input class="w-4 h-4 rounded accent-primary cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline-variant inline-block"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Sugar-Free / Keto Monkfruit</span>
+</div>
+<input class="w-4 h-4 rounded accent-primary cursor-pointer" type="checkbox">
+</label>
+</div>
+</div>
+<!-- Section 2: Flavor Profiles with Live Badges -->
+<div class="space-y-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold block mb-1">
+              Flavour Profiles
+            </span>
+<div class="space-y-1.5 font-body-sm text-body-sm">
+<label class="flex items-center justify-between py-1 px-1.5 rounded hover:bg-surface-container-low cursor-pointer text-on-surface">
+<span class="flex items-center gap-2">
+<input checked="" class="accent-primary rounded" type="checkbox">
+<span>Belgian Chocolate</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(18)</span>
+</label>
+<label class="flex items-center justify-between py-1 px-1.5 rounded hover:bg-surface-container-low cursor-pointer text-on-surface">
+<span class="flex items-center gap-2">
+<input class="accent-primary rounded" type="checkbox">
+<span>Red Velvet &amp; Mascarpone</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(8)</span>
+</label>
+<label class="flex items-center justify-between py-1 px-1.5 rounded hover:bg-surface-container-low cursor-pointer text-on-surface">
+<span class="flex items-center gap-2">
+<input class="accent-primary rounded" type="checkbox">
+<span>Seasonal Alphonso Mango</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(7)</span>
+</label>
+<label class="flex items-center justify-between py-1 px-1.5 rounded hover:bg-surface-container-low cursor-pointer text-on-surface">
+<span class="flex items-center gap-2">
+<input class="accent-primary rounded" type="checkbox">
+<span>Lotus Biscoff Speculoos</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(5)</span>
+</label>
+<label class="flex items-center justify-between py-1 px-1.5 rounded hover:bg-surface-container-low cursor-pointer text-on-surface">
+<span class="flex items-center gap-2">
+<input class="accent-primary rounded" type="checkbox">
+<span>Madagascar Bourbon Vanilla</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(4)</span>
+</label>
+<label class="flex items-center justify-between py-1 px-1.5 rounded hover:bg-surface-container-low cursor-pointer text-on-surface">
+<span class="flex items-center gap-2">
+<input class="accent-primary rounded" type="checkbox">
+<span>Bronte Pistachio &amp; Praline</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(3)</span>
+</label>
+</div>
+</div>
+<!-- Section 3: Weight & Servings -->
+<div class="space-y-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold block mb-1">
+              Weight &amp; Gathering Size
+            </span>
+<div class="grid grid-cols-1 gap-1.5">
+<button class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-left" type="button">
+<span>0.5 kg (Small • 4-5 Servings)</span>
+<span class="text-on-surface-variant text-[11px]">from ₹799</span>
+</button>
+<button class="flex items-center justify-between px-3 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-colors text-left" type="button">
+<span>1.0 kg (Standard • 8-10 Servings)</span>
+<span class="text-on-primary-container text-[11px] font-semibold">Most Popular</span>
+</button>
+<button class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-left" type="button">
+<span>2.0 kg+ (Tiered Party Masterpiece)</span>
+<span class="text-on-surface-variant text-[11px]">from ₹1,950</span>
+</button>
+</div>
+</div>
+<!-- Section 4: Delivery Timelines -->
+<div class="space-y-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold block mb-1">
+              Delivery Speed &amp; Slots
+            </span>
+<div class="space-y-2">
+<label class="flex items-center gap-2.5 p-2 rounded-lg bg-primary-fixed/25 hover:bg-primary-fixed/40 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-primary-fixed font-bold">Express Mumbai (Under 60m)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Dispatched in refrigerated pod</span>
+</div>
+</label>
+<label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">schedule</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Same-Day Evening Slots (4 PM - 9 PM)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Zero dispatch surcharge</span>
+</div>
+</label>
+<label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[20px]">dark_mode</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Midnight Surprise Window (11:30 PM)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Includes sparkler &amp; card</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Section 5: Price Range Slider UI -->
+<div class="space-y-space-xs pt-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold">Price Window</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">₹499 — ₹3,500+</span>
+</div>
+<div class="py-2">
+<div class="relative w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-3/4 bg-primary rounded-full"></div>
+</div>
+<div class="flex justify-between items-center mt-2 text-on-surface-variant font-label-sm text-[11px]">
+<span class="px-2 py-0.5 rounded bg-surface-container">₹499</span>
+<span class="px-2 py-0.5 rounded bg-surface-container">₹1,500</span>
+<span class="px-2 py-0.5 rounded bg-surface-container">₹3,500+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Kitchen Dispatch Note Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md text-on-surface space-y-space-xs shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified_user</span>
+<span class="font-title-md text-[15px] font-semibold">Cold-Chain Insulated Box</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Every Mumbai cake is couriered in an insulated thermal dome at 4°C with dry ice packs, ensuring flawless ganache integrity.
+          </p>
+</div>
+</aside>
+<!-- Right Column: Product Grid Container -->
+<div class="flex-1 w-full space-y-space-xl">
+<!-- Live Filter Counter & Active Query Banner -->
+<div class="w-full flex items-center justify-between bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-sm">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing results for:</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Fresh Celebration Cakes in Mumbai</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-[11px] font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 100% Eggless Filter Active
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:inline">6 of 42 Designs</span>
+</div>
+<!-- Responsive Products Grid (Default 3-Column) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="productCatalogGrid">
+<!-- Card 1: Signature Belgian Dark Truffle -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between -mt-0 hover:-translate-y-1.5">
+<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Editorial food photography of luxury artisanal Belgian dark chocolate truffle cake sitting on an Italian marble pedestal. Glossy mirror dark chocolate glaze with handcrafted raspberry macarons, edible 24k gold leaf foil accents, warm ambient candlelight bakery setting, high-end pastry catalog style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfANxJ7Q-Fmeho7LgejcnBX3nYmRG7Ea8kVbPW2j_EYyEVbFAqOiwbuiapY7ZKKyAbGgWTTBD8rKFFFRP1LQ1dpPtoMqgKKRPnbb6yeCN6fNiuuUTQBWBnlXPXDEShJlzSqYbLyuG3Sb0oQpIw4rL--au6FFkGzLMzSJqWlATPvedpwEoaOkwG7bepDtKfdzFyhJ0ATWZC57SWd9EVgZGSHvhQYJU3_E34uKyBQxU">
+<!-- Badges Over Image -->
+<div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-[#1B7340] font-label-sm text-[11px] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+                  100% Eggless
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px] tracking-wider uppercase shadow-sm">
+<span class="material-symbols-outlined text-[12px]">bolt</span> Express 45m
+                </span>
+</div>
+<button aria-label="Add to Wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-primary flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+</div>
+<!-- Content Body -->
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                    4.9 <span class="text-on-surface-variant font-normal">(320 reviews)</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-[14px]">group</span> Serves 6-8
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                  Signature Belgian Dark Truffle Cake
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                  70% Callebaut dark chocolate ganache layered with moist cocoa sponge and roasted cocoa nib crunch.
+                </p>
+</div>
+<!-- Price & CTA -->
+<div class="pt-2 flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant">Mumbai Atelier</span>
+<span class="font-price-numeral text-price-numeral text-on-surface">₹899</span>
+</div>
+<a class="inline-flex items-center justify-center h-11 px-5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" href="#">
+                  Customize &amp; Order
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 2: Wild Berry Mascarpone Velvet -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5">
+<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Gourmet artisanal wild berry red velvet cake layered with Italian mascarpone whipped mousse, glossy natural raspberry coulis drip, topped with fresh blackberries, wild raspberries, and delicate mint leaf sprinkles in an upscale Parisian bakery aesthetic, warm daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgAYwSLNnpasDAzuNwNq-JyGNAnkJ-eUcAdkXJJCgjZ9s3bjJ-0HYaGRfuSVSR4NnBM48yPj5sFOobo64-xOp-2pUvV9oyGUQiyXndJCXc-Ig8K-RxcayfDp30OUhlVOHDmTKw2cQTYxL4IbDkZs2Dd82CgFeEYGF_CLDjrTlnY2mR1OwkPWiGBcBaZoRl_yFe92oJKNWfQtoWKremxXqDhmxSRC-DRSUl4wU2zCc">
+<!-- Badges -->
+<div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-tertiary-container font-label-sm text-[11px] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary inline-block"></span>
+                  Contains Egg
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px] tracking-wider uppercase shadow-sm">
+<span class="material-symbols-outlined text-[12px]">bolt</span> Express 45m
+                </span>
+</div>
+<button aria-label="Add to Wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-primary flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                    4.8 <span class="text-on-surface-variant font-normal">(210 reviews)</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-[14px]">group</span> Serves 8-10
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                  Wild Berry Mascarpone Velvet Cake
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                  Light buttermilk cocoa sponge folded with imported Italian mascarpone and vibrant raspberry compote.
+                </p>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant">Mumbai Atelier</span>
+<span class="font-price-numeral text-price-numeral text-on-surface">₹949</span>
+</div>
+<a class="inline-flex items-center justify-center h-11 px-5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" href="#">
+                  Customize &amp; Order
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 3: Madagascar Vanilla & Alphonso Mango Gateau -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5">
+<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Fine dining presentation of a luxury Alphonso mango gateau, smooth pale yellow vanilla bean whipped bavarois, fresh golden Ratnagiri mango rosettes on top with a glossy mirror glaze, on a bespoke ceramic presentation plate with soft linen tablecloth background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAewFWEZ9Qzm1oLtLoqVwk9WQpsVNfXOoC6qSBXmZr7DAe1UAtqFqcgHA96jP4TfP2ywLKyukGJ5CvU745HKTJJ4WGrrJ18Lb7CmKWCanZCwbYFvWtMK0tG94sD8gUjpWagmeAUmheCTv_DONjQFFJug5nX30LXiaMXtNmj-eOD08bg_FpGANSdPG2vfkofPhtlPO822qNAjh8T4TZQIUo3PP2b3NA_QpfVChUU-84">
+<!-- Badges -->
+<div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-[#1B7340] font-label-sm text-[11px] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+                  100% Eggless
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] tracking-wider uppercase shadow-sm">
+                  Today's Batch
+                </span>
+</div>
+<button aria-label="Add to Wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-primary flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                    5.0 <span class="text-on-surface-variant font-normal">(180 reviews)</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-[14px]">group</span> Serves 6-8
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                  Madagascar Vanilla &amp; Alphonso Mango Gateau
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                  Seasonal hand-whipped bavarois with sweet Ratnagiri Alphonso mango compote and tender vanilla sponge.
+                </p>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant">Mumbai Atelier</span>
+<span class="font-price-numeral text-price-numeral text-on-surface">₹999</span>
+</div>
+<a class="inline-flex items-center justify-center h-11 px-5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" href="#">
+                  Customize &amp; Order
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 4: Sicilian Bronte Pistachio Praline Cake -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5">
+<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Artisan Bronte pistachio layer cake with soft sage green pistachio diplomat cream, crushed toasted Sicilian pistachio praline crust on the rim, golden edible leaf accents, delicate spun sugar nest, warm afternoon bakery light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD60SCLq7cxWdqBcgwzEfsZ32DzARboVtTtcL9eHs9FhvrBCnaXk3Gk822w7lSsOcaxMAxTt7oNB2S7UbEh23VOdkd9x8NhGZ2p2tZqYPJMprpJFwCS4VeG7w5H7N_up_D1Mvya1_kCyYry4xK1I70y0KNjKXJGfh0rVCto7It5QGEN5655Ej27aqsA6srL-o5p7MwzbEqIUsaIwf382tsXuBa7Gr84W4y7kvO0TNQ">
+<div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-[#1B7340] font-label-sm text-[11px] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+                  100% Eggless
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-[10px] tracking-wider uppercase shadow-sm">
+                  Chef Signature
+                </span>
+</div>
+<button aria-label="Add to Wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-primary flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                    4.9 <span class="text-on-surface-variant font-normal">(195 reviews)</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-[14px]">group</span> Serves 8-10
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                  Sicilian Bronte Pistachio Praline Cake
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                  Slow-roasted Sicilian pistachio cream with caramelized praline crunch and fine golden leaf flakes.
+                </p>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant">Mumbai Atelier</span>
+<span class="font-price-numeral text-price-numeral text-on-surface">₹1,150</span>
+</div>
+<a class="inline-flex items-center justify-center h-11 px-5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" href="#">
+                  Customize &amp; Order
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 5: Lotus Biscoff Caramelized Speculoos Tier -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5">
+<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Opulent Lotus Biscoff drip cake with salted caramel glaze dripping down toasted speculoos whipped cream sides, topped with whole caramelized speculoos cookies and crumb clusters, warm butter tones and soft espresso shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrq54utST5yLcU_QuD9YZieFeC2A3wVMV-qaOAMtlMLkRWKtqP20AobipkX9Um28JTfjJ-eCEY8EpSS9EzlmkaNwhOfXUMP-OSf-k9nKUZ2zZmPPC05A7L6Br6zWRgxyxTIO_GwnBqzo83We1LbmviXsWbBi9Z4BQ5oEfVrf6A1iM0haYUwxB-hzT1JaZlnPctB4r-CWL-4Y1qF7d4wzdSIwTrUWkELqJS_s6zoDQ">
+<div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-[#1B7340] font-label-sm text-[11px] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+                  100% Eggless
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px] tracking-wider uppercase shadow-sm">
+<span class="material-symbols-outlined text-[12px]">bolt</span> Express 45m
+                </span>
+</div>
+<button aria-label="Add to Wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-primary flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                    4.8 <span class="text-on-surface-variant font-normal">(140 reviews)</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-[14px]">group</span> Serves 6-8
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                  Lotus Biscoff Caramelized Speculoos Tier
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                  Spiced European speculoos mousse layered with crunchy biscuit butter and fleur de sel caramel.
+                </p>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant">Mumbai Atelier</span>
+<span class="font-price-numeral text-price-numeral text-on-surface">₹879</span>
+</div>
+<a class="inline-flex items-center justify-center h-11 px-5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" href="#">
+                  Customize &amp; Order
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 6: Pure Hazelnut Gianduja & Espresso Opera -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5">
+<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Sculptural French opera cake layered with Piedmont hazelnut gianduja cream, dark espresso-soaked almond sponge, and a mirror chocolate glaze adorned with an artistic chocolate swirl and 24-karat gold leaf flakes, luxury pâtisserie display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuVi7Yg1n9CLnRZKEgKrQbXrPdDOeZGm7gbQB01PbmkTrkY-BRl730JjZ6ozSr-J9sbJrIRrLtLJqDsjweqLyQuyFBu_uIhfm85BrVEhl1ygzzhkDcWyiQQqz3xqfOBnK1n_1S3RlGQR9Ogt1JWdevpKS_S-x7vf5Le_9Bbnd1w1p_kMD9ympFjm5E2XrPe42BgzMVzfFGRY9mYlupZWumiai_SgBfaITJXx6ssPc">
+<div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-[#1B7340] font-label-sm text-[11px] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+                  100% Eggless
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label-sm text-[10px] tracking-wider uppercase shadow-sm">
+                  Confection Grand Cru
+                </span>
+</div>
+<button aria-label="Add to Wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface hover:text-primary flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                    5.0 <span class="text-on-surface-variant font-normal">(95 reviews)</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-[14px]">group</span> Serves 8-10
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                  Pure Hazelnut Gianduja &amp; Espresso Opera
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                  Piedmont hazelnut gianduja cream with soaked espresso jaconde and 24k gold leaf foil finish.
+                </p>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant">Mumbai Atelier</span>
+<span class="font-price-numeral text-price-numeral text-on-surface">₹1,299</span>
+</div>
+<a class="inline-flex items-center justify-center h-11 px-5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" href="#">
+                  Customize &amp; Order
+                </a>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination Pill Bar -->
+<div class="w-full flex items-center justify-between pt-space-lg">
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Previous</span>
+</button>
+<div class="flex items-center gap-1">
+<span class="w-9 h-9 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm">1</span>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors">2</button>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors">3</button>
+<span class="px-1 text-on-surface-variant">...</span>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors">4</button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span>Next</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Celebratory Guarantee Ribbon & Sensory Kitchen Assurance -->
+<section class="w-full bg-surface-container-high py-space-lg">
+<div class="max-w-[1360px] mx-auto px-margin-mobile lg:px-margin">
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg items-center">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container/60 flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[26px]">celebration</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface font-semibold block">Complimentary Celebration Kit</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Every celebration cake includes gold-plated candles, cake knife, and custom monogram plaque.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[26px]">ac_unit</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface font-semibold block">Refrigerated Pod Dispatch</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Hand-carried in climate-sealed pods across Mumbai at 4°C so delicate rosettes never soften.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center flex-shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[26px]">award_star</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface font-semibold block">Artisanal Pâtisserie Promise</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Strictly zero artificial trans-fats, pure dairy creams, and single-origin chocolate couvertures.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Simple layout switchers & micro-interactions
+  const view3ColBtn = document.getElementById('view3ColBtn');
+  const view4ColBtn = document.getElementById('view4ColBtn');
+  const catalogGrid = document.getElementById('productCatalogGrid');
+  const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+  if (view3ColBtn && view4ColBtn && catalogGrid) {
+    view3ColBtn.addEventListener('click', () => {
+      catalogGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter';
+      view3ColBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      view3ColBtn.classList.remove('text-on-surface-variant');
+      view4ColBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      view4ColBtn.classList.add('text-on-surface-variant');
+    });
+
+    view4ColBtn.addEventListener('click', () => {
+      catalogGrid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4';
+      view4ColBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      view4ColBtn.classList.remove('text-on-surface-variant');
+      view3ColBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      view3ColBtn.classList.add('text-on-surface-variant');
+    });
+  }
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      const inputs = document.querySelectorAll('aside input[type="checkbox"]');
+      inputs.forEach(input => input.checked = false);
+    });
+  }
+</script></main><footer class="w-full bg-surface-container-low text-on-surface mt-space-xl"><div class="max-w-[1360px] mx-auto px-margin-mobile lg:px-margin pt-space-xl pb-space-lg"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl mb-space-xl"><div class="space-y-space-md"><div class="flex items-center gap-space-sm"><img alt="Cake Planet Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YuPiJwcWDCnFKfg-8-FYomsdTYKKiUZ8w5-rvvzOckORsRd5O64n3lXr-a1yJCVNAGEievlSK0a8MfqVaaoPgRn2qChZ7ojj-kFiAQ-9C2l1Ypq9nh_Wlm60JyRYthIDABRp-EB42OABRItEx-bHMMo1pFQHq1tGOPWvsub0_t3z09ZJZ9md7_pk4gvZoYEKYh-PVp7cE-I1jRPywFFfV0mDBIp-K2nbM3QlqHw"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">Cake Planet</span><span class="font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant">Haute Pâtisserie &amp; Atelier</span></div></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">International luxury confectionery atelier. Handcrafting bespoke celebratory centerpieces, French viennoiserie, and temperature-controlled gift parcels with physical bakery artistry.</p><div class="pt-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold block mb-space-xs">The Confection Gazette</span><div class="flex gap-space-xs max-w-sm"><input class="flex-1 h-11 px-space-md rounded-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Enter your correspondence email..." type="email"><button class="h-11 px-space-md rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-colors">Subscribe</button></div></div></div><div><span class="font-title-md text-title-md text-on-surface font-semibold block mb-space-md">Flagship Hubs</span><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">storefront</span><span>Mumbai Flagship Kitchen (Bandra)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">storefront</span><span>Delhi NCR Atelier (Mehrauli)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">storefront</span><span>Bengaluru Studio (Indiranagar)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">flight</span><span>Dubai Gifting Suite (DIFC)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">flight</span><span>London Partner Workshop (Mayfair)</span></li></ul></div><div><span class="font-title-md text-title-md text-on-surface font-semibold block mb-space-md">Dietary Promise</span><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Certified 100% Eggless Lab</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span>Valrhona &amp; Callebaut Single Origin</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-outline"></span><span>Cold-Chain Insulated Shipping</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Zero Artificial Preservatives</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span><span>Gluten-Sensitive Pastry Range</span></li></ul></div><div><span class="font-title-md text-title-md text-on-surface font-semibold block mb-space-md">Concierge &amp; Care</span><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Private Cake Inscriptions</a></li><li><a class="hover:text-primary transition-colors" href="#">Midnight Delivery Scheduling</a></li><li><a class="hover:text-primary transition-colors" href="#">Corporate Gifting Inquiries</a></li><li><a class="hover:text-primary transition-colors" href="#">Care &amp; Slicing Instructions</a></li><li><a class="hover:text-primary transition-colors" href="#">Atelier Contact: concierge@cakeplanet.com</a></li></ul></div></div><div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2025 Cake Planet Pâtisserie S.A. All rights reserved. Registered artisan bakery license.</p><div class="flex items-center gap-space-lg"><a class="hover:text-primary transition-colors" href="#">Terms of Gastronomy</a><a class="hover:text-primary transition-colors" href="#">Cold-Chain Policy</a><a class="hover:text-primary transition-colors" href="#">Privacy &amp; Atelier Etiquette</a></div></div></div></footer>
+
+
+
+</body></html>

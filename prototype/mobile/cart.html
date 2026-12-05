@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>Celebration Bag — Cake Planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <style>
+    @layer base {
+      html, body { width: 100vw; margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#f4f0e8", "error": "#ba1a1a", "secondary": "#3c6848", "on-primary-fixed": "#400011", "primary-container": "#b8324f", "primary": "#971739", "on-primary-fixed-variant": "#8e0d32", "on-secondary-fixed": "#00210d", "tertiary-fixed-dim": "#f2be5e", "on-surface": "#1c1c17", "on-tertiary-fixed": "#271900", "on-error": "#ffffff", "surface-container-low": "#f7f3eb", "on-secondary": "#ffffff", "on-tertiary-fixed-variant": "#5e4200", "surface-container-high": "#ece8e0", "secondary-fixed": "#bdeec6", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "secondary-container": "#bdeec6", "surface-variant": "#e6e2da", "primary-fixed-dim": "#ffb2ba", "on-background": "#1c1c17", "on-tertiary-container": "#ffdfaa", "on-secondary-fixed-variant": "#244f32", "surface-dim": "#dddad2", "tertiary-container": "#855e00", "surface-container": "#f1ede6", "surface": "#fdf9f1", "inverse-primary": "#ffb2ba", "on-primary-container": "#ffdbdd", "primary-fixed": "#ffd9dc", "surface-tint": "#af2b49", "tertiary": "#664800", "on-error-container": "#93000a", "on-primary": "#ffffff", "inverse-surface": "#31302b", "outline-variant": "#dfbfc1", "surface-container-highest": "#e6e2da", "on-surface-variant": "#584143", "surface-container-lowest": "#ffffff", "background": "#fdf9f1", "secondary-fixed-dim": "#a2d2ab", "tertiary-fixed": "#ffdea8", "surface-bright": "#fdf9f1", "outline": "#8b7073", "on-secondary-container": "#426e4e" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "margin": "3rem", "space-xl": "2.5rem", "margin-mobile": "1.25rem", "space-sm": "0.5rem" }, "fontFamily": { "display-md-mobile": [ "Playfair Display" ], "headline-sm": [ "Playfair Display" ], "display-md": [ "Playfair Display" ], "display-lg": [ "Playfair Display" ], "label-md": [ "Plus Jakarta Sans" ], "body-sm": [ "Plus Jakarta Sans" ], "price-numeral": [ "Plus Jakarta Sans" ], "body-md": [ "Plus Jakarta Sans" ], "title-md": [ "Plus Jakarta Sans" ], "display-lg-mobile": [ "Playfair Display" ], "body-lg": [ "Plus Jakarta Sans" ], "title-lg": [ "Plus Jakarta Sans" ], "headline-lg": [ "Playfair Display" ], "headline-md": [ "Playfair Display" ], "label-sm": [ "Plus Jakarta Sans" ] }, "fontSize": { "display-md-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-sm": [ "22px", { "lineHeight": "28px", "fontWeight": "500" } ], "display-md": [ "44px", { "lineHeight": "52px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "display-lg": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ], "price-numeral": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "title-md": [ "18px", { "lineHeight": "26px", "fontWeight": "600" } ], "display-lg-mobile": [ "38px", { "lineHeight": "46px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-lg": [ "17px", { "lineHeight": "26px", "fontWeight": "400" } ], "title-lg": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-md": [ "26px", { "lineHeight": "34px", "fontWeight": "500" } ], "label-sm": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" } ] } } } };</script>
+  <!-- Mobile Web Components -->
+  <script src="components/mobile-header.js" defer></script>
+  <script src="components/mobile-bottom-nav.js" defer></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <cake-mobile-header title="Celebration Bag"  back="home.html"></cake-mobile-header>
+
+  <main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface">
+    
+  <div class="p-4 flex flex-col gap-4">
+    <div class="p-4 rounded-2xl bg-surface-container-low flex gap-3 shadow-sm">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkCqiw4qRNhh5PPfV5WlG3T3Pcv1m5zsxMguUDVbPglHYCMmZ0XecaeGrqHdkdj5c_Ri1WqhjAaGJvoPMLSWP77PVosYBvIz1s-SC04iVt6d0f9xUL7Jwli3csUX6wKOzLmhMzZodDKAfM9mhHf-26o44lDUDCwDp7xMQd0pdkqq2e-3KkLpQvvyubX-CWf4xx9YBgKb3LV5kEvs55amZvJqI6uYLNe31IoUA7yeU" class="w-20 h-20 rounded-xl object-cover"/>
+      <div class="flex-1 flex flex-col justify-between">
+        <div>
+          <h4 class="font-bold text-xs text-on-surface">Grand Truffle Reserve (1.0 kg)</h4>
+          <span class="text-[11px] text-on-surface-variant">Inscription: "Happy Birthday Aria"</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-xs text-primary">₹1,850</span>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center">-</span>
+            <span class="font-bold">1</span>
+            <span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center">+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Celebration Add-ons -->
+    <h4 class="font-bold text-xs uppercase tracking-wider text-on-surface-variant">Complimentary & Add-ons</h4>
+    <div class="space-y-2">
+      <div class="p-3 rounded-xl border border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>🕯️</span>
+          <span class="text-xs font-semibold">Artisanal Brass Sparkler Candle</span>
+        </div>
+        <span class="text-xs font-bold text-primary">+₹120</span>
+      </div>
+      <div class="p-3 rounded-xl border border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>💌</span>
+          <span class="text-xs font-semibold">Wax-Sealed Hand-Calligraphed Letter</span>
+        </div>
+        <span class="text-xs font-bold text-primary">+₹180</span>
+      </div>
+    </div>
+
+    <!-- Total Bill -->
+    <div class="p-4 rounded-2xl bg-surface-container-high/60 space-y-2 text-xs">
+      <div class="flex justify-between"><span>Items Subtotal</span><span>₹2,150</span></div>
+      <div class="flex justify-between"><span>Cold-Chain Transit</span><span class="text-secondary font-semibold">Free Express</span></div>
+      <div class="flex justify-between font-bold text-sm text-on-surface pt-2 border-t border-outline-variant/60"><span>Total</span><span>₹2,150</span></div>
+    </div>
+
+    <a href="tracker.html" class="w-full h-12 rounded-full bg-primary text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg">
+      <span>Slide to Pay • ₹2,150</span>
+      <span class="material-symbols-outlined text-[18px]">lock</span>
+    </a>
+  </div>
+
+  </main>
+
+  <cake-mobile-nav active="cart"></cake-mobile-nav>
+</body>
+</html>

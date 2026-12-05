@@ -1,0 +1,213 @@
+{
+  "hero": {
+    "badges": {
+      "eggless": "100% Eggless Kitchen",
+      "delivery": "Same-Day Chilled Delivery",
+      "rating": "4.9 ★ (1,240+ Reviews)"
+    },
+    "headline": "Freshly baked cakes, delivered cold to your door.",
+    "subtitle": "Handcrafted dark chocolate cakes, fresh berry sponges, and custom birthday cakes delivered chilled and on time across Mumbai, Delhi, and Bangalore.",
+    "primaryCta": "Browse All Cakes",
+    "secondaryCta": "Customize a Cake",
+    "featuredCake": {
+      "title": "Belgian Dark Truffle Cake",
+      "subtitle": "Bestseller • Chilled Delivery",
+      "price": "₹2,850",
+      "weight": "1 kg (Serves 8–10)",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAkCqiw4qRNhh5PPfV5WlG3T3Pcv1m5zsxMguUDVbPglHYCMmZ0XecaeGrqHdkdj5c_Ri1WqhjAaGJvoPMLSWP77PVosYBvIz1s-SC04iVt6d0f9xUL7Jwli3csUX6wKOzLmhMzZodDKAfM9mhHf-26o44lDUDCwDp7xMQd0pdkqq2e-3KkLpQvvyubX-CWf4xx9YBgKb3LV5kEvs55amZvJqI6uYLNe31IoUA7yeU",
+      "alt": "Dark chocolate Belgian truffle cake topped with fresh raspberries and gold leaf"
+    }
+  },
+  "categoriesSection": {
+    "eyebrow": "Explore Our Menu",
+    "title": "Browse by Category",
+    "items": [
+      {
+        "id": "celebration-cakes",
+        "title": "Birthday Cakes",
+        "subtitle": "18+ Fresh Flavors",
+        "href": "/vitrine",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAbCaDDuQyXKV_H7X_xF_QKKLtAxKfazsOkCadD5wiU1FYmZicD4tUDilqt8kDSkEU5WYZWnP3fOcllTv5nkpzv-5IscWU0EzuDU9yfFntLL3eimyLBV_FeM-wh89BrcYwQH5B5U-xSU18mberEbcnBJEnN-T0wFuR8SIyI3tQFIoYZA4QJKzuOLUMP3CV6saSekeGFNJZ5lRbqBRL7UN3v8AIhrqzQscErlGkovBA",
+        "alt": "Chocolate ganache birthday cake with raspberries"
+      },
+      {
+        "id": "tiered-cakes",
+        "title": "Custom Tier Cakes",
+        "subtitle": "Weddings & Milestones",
+        "href": "/vitrine?cat=tiers",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAVmYWOJnVvYhM1sNZyJGzYdIYuie6d5jsCQq1Uv7EG_UJzj39-4zz0WhX--tcdvVXbtkaxqJ_Uoo6G4oIeMIIVBZTK_AwTKbP9OvdFdf_0lYJi-SkpjzTPBfDl5Jaly6M9B5mwlBgzaD4TeJlDi2qvf8Fsc7WMH9FIModBK8Vo4SzF72W85Bfqaqr-3fHKYmWKg9GZOVHFjKY1jOQHt6hmMLZmte1cgXD19QUr388",
+        "alt": "Multi-tiered white celebration cake with sugar flowers"
+      },
+      {
+        "id": "pastries-slices",
+        "title": "Pastries & Slices",
+        "subtitle": "Single-Serve Treats",
+        "href": "/vitrine?cat=slices",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAisFUzRYAcQ-0jOobubozpT9he8UbfJy6dmfga03Q8OD32zl6nE3-41P2-kcequoGVWZhAS0SFTrSRRLBMzroR4yl2RHz25YFrWJPChmN94peXQMu6gjanX9-Cgn9F9s5O46MqgoyfBZCFIBgHP99UUaTvPBD-DanXpCFa7hBssT7pL4sR_2VXKDGj_hr2HYg_OU8YkUd86NcxnOShZIhX574F80HFRX0J7mbDikE",
+        "alt": "Layered pastries and glossy chocolate domes on marble"
+      },
+      {
+        "id": "macarons-cookies",
+        "title": "Cookies & Macarons",
+        "subtitle": "Crisp & Chewy Boxes",
+        "href": "/vitrine?cat=macarons",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuD68u7jTiZzUGHjg8pZqdNky3wQygxpbOp1Zc7USkkbvheSknrIRjGbsvlb7Tf-WLszNrPhyW6WrtaKjuZGiyCfANO8qcFn0gU6OF94GH2s_03x5lCU1S70k4jeTfjJgP0x9u6KSdWFgGO8zkSHY-nZJxAl3X-KI_Q3LIlu2izhAQ2etCUAlqaQx6ZAduKDTu8EGNWNPD70j74rbsg3E8RapSPhfmkBUTDpS44Mr0E",
+        "alt": "Colorful almond macarons and hazelnut butter cookies"
+      },
+      {
+        "id": "fresh-breads",
+        "title": "Fresh Breads & Bakes",
+        "subtitle": "Baked at 6 AM",
+        "href": "/vitrine?cat=bakes",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuA1I1-ULQlRLbq67AlD8KhsMQgIhX-lksV4Ek98Zrhu_jqY6bdTvCmC7LsdizuZOHH5771sko5OY8xwntJxw_F9ONxDRSiRlZkNgG-eZSWKAmMZ891_Ro9dG54jdz_3p3Xd9EDhuZUEDvzQybJ_XWCh2d7auB8WpS6MsuDS_ebTQsgBLfzXKIVoYa81Bd_uCeNO3SfTr5CUdnPUkfxyCyrjT0-KUgFzWG25U8MCQN4",
+        "alt": "Flaky golden butter croissants and crusty sourdough bread"
+      },
+      {
+        "id": "gift-boxes",
+        "title": "Gift Boxes",
+        "subtitle": "Ready to Surprise",
+        "href": "/vitrine",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuDgU4TjVUztp6S5EU1AtWHROQ1frRxGnr2z0QB0Vo3Jcar_Uk17EPr3W2UtbG4LgkUhJc1TEtsVburbQjkrR1gfrrqF_zHGtx-ZjG7vbCecZagpNIgDCH9_3FLcFa3AjQCulwdCfjxnMoa7Aglf6TUXFCMRkBRipoHNckvk23DMEL79aIRzW27o6WH0nc7xs8df7hQ8wCE6x7-H-GZLRa8mzZvD3-4XLMnXcPdUcig",
+        "alt": "Burgundy gift box with chocolates, jam jars, and greeting card"
+      }
+    ]
+  },
+  "morningBatchSection": {
+    "eyebrow": "Fresh From the Oven",
+    "title": "Morning Batch • 45-Min Express Delivery",
+    "subtitle": "Baked early this morning in small batches and ready for quick doorstep delivery.",
+    "viewAllLabel": "See All Fresh Bakes",
+    "items": [
+      {
+        "id": "carrot-walnut-cake",
+        "title": "Warm Spiced Carrot & Walnut Cake",
+        "description": "Soft cinnamon sponge with toasted walnuts and smooth cream cheese frosting.",
+        "price": "₹540",
+        "deliveryTag": "45-Min Delivery",
+        "isEggless": true,
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBidRpS8S2jtJ1k0Fso2DglxYN13KHruieqsQSkS7Xu0-wlo7LOrfULZcjVqR4po3KackQ_PDHioH5IMz1WcdMCmLQg_5LyFeTZD1P_8bJplyzrjOAGHLYDHegPU_PqzFboT_Pitnvkqxi4tq6iZy9QoA2RhPQOPWWlTkR9tFhT7QNLsjn_n6oisWDrfpTj_MtItbjQJQEvYQJSs-Be-lrHtkq86v6F7mJUERsAFnA",
+        "alt": "Spiced carrot cake slice with toasted walnuts and cream cheese swirl"
+      },
+      {
+        "id": "dark-chocolate-brownies",
+        "title": "Double Dark Chocolate Brownies",
+        "description": "Fudgy 70% dark chocolate brownies with a crisp crackly top and flaky sea salt.",
+        "price": "₹680",
+        "deliveryTag": "45-Min Delivery",
+        "isEggless": true,
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBYTSbvj73oD4h45uTT_lUnLSs3CG59FpKWDHX1J6SAdMrqSgZxBO-KS5eXYvey9w_zlnlYQghRT5o0DRn7w1i7cRXHZWrDMHjfV2CmgaANNg9k4rGT-Fep5t5qovGtk6Gtp0FdpR8dUVtNjsNNelwH_iYiwCc8piPV72BJ6LeRtBPz0iu8wYDxVa_GFLdwWkZwijtwnq36q-G9PeKFDtcoowhI6xym4NI9CtvDy7s",
+        "alt": "Fudgy dark chocolate brownies sprinkled with sea salt"
+      },
+      {
+        "id": "lemon-berry-tart",
+        "title": "Fresh Lemon & Berry Tart",
+        "description": "Crisp butter pastry filled with tangy lemon cream and topped with fresh blackberries.",
+        "price": "₹490",
+        "deliveryTag": "45-Min Delivery",
+        "isEggless": false,
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0vkA9GZUWmd386dHOtnarhneHMjM_ydD-SataPnozbO5AAdZrpEPWkZeIwi3jK9ytLOOaWEwWumQOD_YNOqEFlg5y43HZAvUYzNLO5_Y_fExVeMEKbf4-ynWCZZCukYYMY0YnJLYY4Ml_m9HfQD-HlXGchBXO7O8TeUPSZmP_0oQpTysTXxfJU8JAYRPthPnVT0vWOyI6JwdxDY04HUldD2oCduzl3ngBwFgf5eg",
+        "alt": "Bright yellow lemon curd tart with fresh blackberries"
+      }
+    ]
+  },
+  "cityFavoritesSection": {
+    "eyebrow": "Most Ordered Near You",
+    "title": "Popular Celebration Cakes",
+    "subtitle": "Customer favorites made to order, kept chilled at 4°C, and delivered ready to slice.",
+    "viewAllLabel": "View Full Menu",
+    "items": [
+      {
+        "id": "fav-belgian-truffle",
+        "slug": "belgian-dark-truffle-cake",
+        "title": "Signature Belgian Dark Truffle Cake",
+        "flavorNotes": "Rich Dark Chocolate • Silky Ganache • Chocolate Shavings",
+        "price": "₹1,450",
+        "servings": "Serves 6–8",
+        "isEggless": true,
+        "badge": "Bestseller",
+        "rating": "4.9",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuDe4h7SVxfH7H-7RqlfMAWZSx3yv--6vzo9wrfo4rOLpd_LNNDHhRArixBQ7u77tSg9n6B4HRJHoMIeg37QKTdrw-96gosJiwkNKgYn8fF13lak5EjlO9Gy3Oh02vXvznLbYo-m7hXnYYEQpQ_DE1I8REeC7clSwbm7GVPtnBRuO_u6CUE5F7wNQPrtT3crIR4fz_a2ppFbiGKOiqT2kKvpU9btp5HogQHJzirZsbg",
+        "alt": "Dark Belgian truffle cake with chocolate drip and shavings"
+      },
+      {
+        "id": "fav-berry-velvet",
+        "slug": "wild-berry-cream-velvet-cake",
+        "title": "Wild Berry & Cream Velvet Cake",
+        "flavorNotes": "Soft Red Velvet • Whipped Cream Cheese • Fresh Berries",
+        "price": "₹1,650",
+        "servings": "Serves 6–8",
+        "isEggless": true,
+        "badge": "Top Rated",
+        "rating": "4.8",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuDQw8i1z5NWJmKMafc9eqVsL3U2Aon6hwRdB4ej7n0oxbsgNQtVAnyyuu5BZXlL1l2lcXt_QAaGwGMz5ceJySiC_H3d5ErXm-Atj1VtdFF6csD9ijMADHW5ur9QSGTlhOkAKU4ASo3QiwXtNtLqicAdll_ZLuzzChUHyADxaDeyGsf6GpuTrJFSWLKhtITfgN6a0HP7LtIF43wGp40N-bi65g_gm9rnHHlXC-_d6GU",
+        "alt": "Red velvet cake with cream cheese layers and fresh raspberries and blueberries"
+      },
+      {
+        "id": "fav-vanilla-mango",
+        "slug": "vanilla-bean-mango-cake",
+        "title": "Vanilla Bean & Fresh Mango Cake",
+        "flavorNotes": "Real Vanilla Bean • Alphonso Mango Glaze • Light Mousse",
+        "price": "₹1,800",
+        "servings": "Serves 6–8",
+        "isEggless": false,
+        "badge": "Seasonal",
+        "rating": "4.9",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBSgOjrRhVrKNVCVRu3_CQSTWxc8X_J-7d1u0k_aDnkR7xX0NlZWiBHfMIsg2z_5wIUE79GHm6yzzVQ8E-br5CaUzK988dZkmZJeHrIblygzedEbI9VAsno7yHAQBZ48_28lIIOlAvLbMYVZgmhbvNM13PrRClU4PYcJP6Tm9dcz13nj3QpwkbZtwPOmzmkmzhCWUbdhJ0h2MOQ-M-MRONsYqNvJeoRnv0UzRYHSEY",
+        "alt": "Glossy yellow mango and vanilla mousse cake with edible flowers"
+      },
+      {
+        "id": "fav-pistachio-crunch",
+        "slug": "pistachio-praline-crunch-cake",
+        "title": "Pistachio Praline Crunch Cake",
+        "flavorNotes": "Roasted Pistachio Cream • Caramel Nut Crunch • Soft Sponge",
+        "price": "₹2,100",
+        "servings": "Serves 8–10",
+        "isEggless": true,
+        "badge": "Chef Pick",
+        "rating": "5.0",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuDuw1El1J8vveCeI1KBB4iUloTPM3MZj9zbM4DueTn3JO6zjjiPzvPQohTFj-8h0DicpPlwjV2CnEP8SolFVZQgFclbwKcCssUMweuH7OxMH7eeMh2V-SvUiz6URHKaQiXvwJmLA9r-BzTR1asN4xmaGVU0Acs3UWqcOc1RBQTa571ssJtzE6O_S30PdaxUX9MqcGSh5LXybts2wkMkiOZT4FSXA9nd1cX6O3KIt1I",
+        "alt": "Pistachio buttercream cake topped with crushed toasted pistachios"
+      }
+    ]
+  },
+  "customizerBanner": {
+    "badge": "Custom Cake Builder",
+    "title": "Design Your Own Celebration Cake",
+    "description": "Pick your favorite sponge, filling, eggless option, and a personal message piped by hand on top — plus add candles, flowers, or a gift note.",
+    "highlights": [
+      "Choose 1 to 3 tiers and exact weight",
+      "Add a custom message written on the cake",
+      "Surprise gift option (hides price receipt in box)"
+    ],
+    "ctaLabel": "Start Customizing",
+    "ctaHref": "/vitrine",
+    "previewTitle": "Same-Day Custom Orders",
+    "previewSubtitle": "Order before 4 PM for tonight",
+    "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAVmYWOJnVvYhM1sNZyJGzYdIYuie6d5jsCQq1Uv7EG_UJzj39-4zz0WhX--tcdvVXbtkaxqJ_Uoo6G4oIeMIIVBZTK_AwTKbP9OvdFdf_0lYJi-SkpjzTPBfDl5Jaly6M9B5mwlBgzaD4TeJlDi2qvf8Fsc7WMH9FIModBK8Vo4SzF72W85Bfqaqr-3fHKYmWKg9GZOVHFjKY1jOQHt6hmMLZmte1cgXD19QUr388",
+    "alt": "Custom multi-tiered white celebration cake"
+  },
+  "promisesSection": {
+    "eyebrow": "Why Cake Planet",
+    "title": "Baked Fresh. Delivered With Care.",
+    "items": [
+      {
+        "id": "no-preservatives",
+        "icon": "leaf",
+        "title": "No Artificial Preservatives",
+        "description": "Every cake is baked from scratch with real butter, fresh cream, and pure chocolate — never frozen premixes."
+      },
+      {
+        "id": "chilled-delivery",
+        "icon": "snowflake",
+        "title": "Chilled, Damage-Free Delivery",
+        "description": "Our riders carry cakes in insulated 4°C boxes with safety checks so frosting and decorations arrive intact."
+      },
+      {
+        "id": "multi-city",
+        "icon": "map-pin",
+        "title": "Same-Day Across Cities",
+        "description": "Send fresh birthday and anniversary surprises to family across Mumbai, Delhi, Bengaluru, and partner cities."
+      }
+    ]
+  }
+}

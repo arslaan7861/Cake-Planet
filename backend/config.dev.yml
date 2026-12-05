@@ -1,0 +1,35 @@
+app:
+  name: "My App"
+  api_v1_str: "/api/v1"
+  algorithm: "HS256"
+  access_token_expire_minutes: 60
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:3001"
+    - "http://127.0.0.1:3000"
+    - "http://127.0.0.1:3001"
+  cookie_name: "app_access_token"
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "app_db"
+  user: "postgres"
+  password: ""
+
+redis:
+  host: "localhost"
+  port: 6379
+  db: 0
+
+oauth:
+  google_client_id: ""
+  google_client_secret: ""
+  google_redirect_uri: "http://localhost:8000/api/v1/auth/oauth/google/callback"
+
+smtp:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  smtp_user: ""
+  smtp_password: ""
+  smtp_from_email: "noreply@example.com"

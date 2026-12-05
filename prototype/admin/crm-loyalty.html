@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head><title>WEB - Admin - 07 - Loyalty Rewards &amp; Customer Feedback Desk</title><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"inverse-surface":"#31302b","tertiary-fixed-dim":"#f2be5e","surface-container-lowest":"#ffffff","surface-container":"#f1ede6","on-primary-fixed-variant":"#8e0d32","primary-fixed-dim":"#ffb2ba","outline":"#8b7073","on-tertiary-container":"#ffdfaa","inverse-on-surface":"#f4f0e8","secondary-fixed-dim":"#a2d2ab","surface-bright":"#fdf9f1","surface-container-high":"#ece8e0","tertiary-container":"#855e00","on-tertiary-fixed":"#271900","on-primary-fixed":"#400011","surface-dim":"#dddad2","tertiary-fixed":"#ffdea8","on-secondary-fixed-variant":"#244f32","primary-fixed":"#ffd9dc","on-background":"#1c1c17","surface":"#fdf9f1","on-primary":"#ffffff","on-tertiary":"#ffffff","on-secondary":"#ffffff","secondary-container":"#bdeec6","error":"#ba1a1a","error-container":"#ffdad6","on-tertiary-fixed-variant":"#5e4200","on-error":"#ffffff","on-secondary-fixed":"#00210d","primary":"#971739","surface-container-highest":"#e6e2da","background":"#fdf9f1","secondary":"#3c6848","primary-container":"#b8324f","inverse-primary":"#ffb2ba","outline-variant":"#dfbfc1","on-surface":"#1c1c17","on-error-container":"#93000a","on-primary-container":"#ffdbdd","on-secondary-container":"#426e4e","surface-variant":"#e6e2da","on-surface-variant":"#584143","secondary-fixed":"#bdeec6","tertiary":"#664800","surface-container-low":"#f7f3eb","surface-tint":"#af2b49"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.5rem",gutter:"1.5rem","space-md":"1rem","margin-mobile":"1.25rem","space-xs":"0.25rem","gutter-mobile":"1rem","space-xl":"2.5rem",margin:"3rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Playfair Display"],"title-md":["Plus Jakarta Sans"],"price-numeral":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Playfair Display"],"body-lg":["Plus Jakarta Sans"],"display-lg":["Playfair Display"],"display-md-mobile":["Playfair Display"],"headline-sm":["Playfair Display"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display-md":["Playfair Display"],"headline-md":["Playfair Display"]},fontSize:{"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.08em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"600"}],"title-md":["18px",{lineHeight:"26px",fontWeight:"600"}],"price-numeral":["22px",{lineHeight:"28px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"600"}],"title-lg":["20px",{lineHeight:"28px",fontWeight:"600"}],"display-lg-mobile":["38px",{lineHeight:"46px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-lg":["17px",{lineHeight:"26px",fontWeight:"400"}],"display-lg":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"600"}],"display-md-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["22px",{lineHeight:"28px",fontWeight:"500"}],"body-sm":["13px",{lineHeight:"20px",fontWeight:"400"}],"body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],"display-md":["44px",{lineHeight:"52px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-md":["26px",{lineHeight:"34px",fontWeight:"500"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary-fixed"><aside id="appSidebar" class="fixed top-0 left-0 bottom-0 w-[260px] bg-surface-container-low border-r border-outline-variant/30 flex flex-col justify-between z-50 overflow-x-hidden overflow-y-auto shadow-sm transition-all duration-300 ease-in-out" style="background-color: #fcfaf6; border-right-color: #eee9df;"><div class="p-space-md space-y-space-md"><div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20 min-h-[42px]"><div class="flex items-center gap-space-sm overflow-hidden"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(151,23,57,0.25)] text-on-primary"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h2a4 4 0 0 1 4 4v1h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v1a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-1H3a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h1v-1a4 4 0 0 1 4-4h2V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7 9a2 2 0 0 0-2 2v1h14v-1a2 2 0 0 0-2-2H7m-3 5v2h16v-2H4m2 4v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-1H6z"></path></svg></div><div class="flex flex-col sidebar-text-item overflow-hidden"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-tight whitespace-nowrap">Cake Planet</span><span class="font-label-sm text-[10px] text-primary uppercase font-bold tracking-wider whitespace-nowrap">HQ OPERATIONS</span></div></div><button id="sidebar-toggle-btn" onclick="toggleSidebarCollapse()" title="Collapse Sidebar" class="w-7 h-7 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors shrink-0"><span id="sidebarToggleIcon" class="material-symbols-outlined text-[18px]">menu_open</span></button></div><div class="space-y-space-md"><div class="space-y-1"><span class="sidebar-header-label font-label-sm text-[10px] uppercase font-bold text-on-surface-variant/70 tracking-wider px-3 block">OPERATIONS</span><a href="#" title="Overview" class="flex items-center gap-2 py-2 px-3 rounded-lg text-[13px] font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">dashboard</span><span class="sidebar-text-item truncate">Overview</span></a><a href="#" title="Dispatch Desk" class="flex items-center justify-between py-2 px-3 rounded-lg text-[13px] font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis text-on-surface hover:bg-surface-container transition-colors"><div class="flex items-center gap-2 overflow-hidden"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">local_shipping</span><span class="sidebar-text-item truncate">Dispatch Desk</span></div><span class="sidebar-badge font-label-sm text-[11px] bg-secondary-fixed text-on-secondary-fixed-variant px-1.5 py-0.5 rounded-full font-bold flex-shrink-0">14</span></a></div><div class="space-y-1"><span class="sidebar-header-label font-label-sm text-[10px] uppercase font-bold text-on-surface-variant/70 tracking-wider px-3 block">GLOBAL NETWORK</span><a href="#" title="City Pricing" class="flex items-center gap-2 py-2 px-3 rounded-lg text-[13px] font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">pin_drop</span><span class="sidebar-text-item truncate">City Pricing</span></a><a href="#" title="Bakery Directory" class="flex items-center justify-between py-2 px-3 rounded-lg text-[13px] font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis text-on-surface hover:bg-surface-container transition-colors"><div class="flex items-center gap-2 overflow-hidden"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">storefront</span><span class="sidebar-text-item truncate">Bakery Directory</span></div><span class="sidebar-badge font-label-sm text-[11px] bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded-full font-bold flex-shrink-0">124</span></a></div><div class="space-y-1"><span class="sidebar-header-label font-label-sm text-[10px] uppercase font-bold text-on-surface-variant/70 tracking-wider px-3 block">CRM &amp; PATRONS</span><a href="#" title="Customer 360°" class="flex items-center gap-2 py-2 px-3 rounded-lg text-[13px] font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">contact_page</span><span class="sidebar-text-item truncate">Customer 360°</span></a><a href="#" title="Occasions" class="flex items-center justify-between py-2 px-3 rounded-lg text-[13px] font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis text-on-surface hover:bg-surface-container transition-colors"><div class="flex items-center gap-2 overflow-hidden"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">event_upcoming</span><span class="sidebar-text-item truncate">Occasions</span></div><span class="sidebar-badge font-label-sm text-[11px] bg-primary-fixed text-on-primary-fixed px-1.5 py-0.5 rounded-full font-bold flex-shrink-0">6</span></a><a href="#" title="Loyalty Desk" class="flex items-center gap-2 py-2 px-3 rounded-lg text-[13px] font-semibold leading-none whitespace-nowrap overflow-hidden text-ellipsis bg-primary-container text-on-primary shadow-sm"><span class="material-symbols-outlined text-[18px] shrink-0">loyalty</span><span class="sidebar-text-item truncate">Loyalty Desk</span></a></div></div></div><div class="p-space-sm m-space-sm bg-surface rounded-xl border border-outline-variant/30 flex items-center justify-between shadow-xs"><div class="flex items-center gap-space-xs overflow-hidden"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-label-md font-bold shrink-0">SJ</div><div class="flex flex-col sidebar-text-item overflow-hidden"><span class="font-label-md text-[12px] text-on-surface font-semibold leading-tight whitespace-nowrap truncate">Sarah Jenkins</span><span class="font-label-sm text-[10px] text-on-surface-variant leading-tight whitespace-nowrap truncate">Head of Operations</span></div></div><button title="Logout" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded hover:bg-surface-container shrink-0"><span class="material-symbols-outlined text-[18px]">logout</span></button></div></aside><header class="fixed top-0 right-0 z-50 bg-surface-container-low/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(42,30,23,0.04)] transition-all h-16 border-b border-outline-variant/20 flex items-center justify-between px-space-md" style="left: 260px; background-color: rgb(252, 250, 246); border-bottom-color: rgb(238, 233, 223);" id="appHeader"><div class="flex items-center gap-space-md"><button id="header-sidebar-toggle-btn" onclick="toggleSidebarCollapse()" title="Open Sidebar" class="hidden w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors shrink-0"><span class="material-symbols-outlined text-[20px]">menu</span></button><nav class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant"><span class="hover:text-on-surface transition-colors">CRM &amp; Patrons</span><span class="text-[12px]">/</span><span class="text-on-surface font-semibold">Loyalty Rewards &amp; Quality Resolution Desk</span></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs bg-secondary-fixed text-on-secondary-fixed-variant px-space-sm py-1 rounded-full font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span>Cold-Chain Synced</span></div><div class="hidden sm:flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">schedule</span><span>11:58 PM IST</span></div><div class="relative flex items-center justify-center p-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface-container-low"></span></div><div class="flex items-center gap-space-sm pl-space-sm border-l border-outline-variant/30"><div class="flex flex-col text-right hidden sm:flex"><span class="font-title-md text-[14px] text-on-surface leading-tight font-semibold">Chef Dev</span><span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Lead Ops Director</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_6px_rgba(151,23,57,0.25)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full bg-surface min-h-[calc(100vh-140px)] transition-all" style="padding-left: 260px; padding-top: 64px; background-color: #f7f4ee;" id="appMain"><div class="max-w-[1360px] mx-auto px-margin py-space-lg"><div class="flex flex-col w-full space-y-space-lg">
+<!-- Top Operational Banner & Metric Header -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md pb-space-xs">
+<div class="space-y-space-xs max-w-3xl">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Global Atelier Trust &amp; Retention Engine</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-bold">Q4 Hub Performance</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Loyalty Rewards &amp; Quality Resolution Desk</h1>
+<p class="font-body-md text-body-md text-on-surface font-medium leading-relaxed">
+        Orchestrating patron lifetime value, Sweet Club tiers, and real-time culinary satisfaction across all 8 multi-city hubs.
+      </p>
+</div>
+<!-- Health Score Card Capsule -->
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-space-sm bg-surface-container p-space-xs rounded-full shadow-sm">
+<div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface shadow-[0_2px_8px_rgba(42,30,23,0.06)]">
+<span class="material-symbols-outlined text-tertiary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-label-md text-on-surface">Atelier CSAT:</span>
+<span class="font-price-numeral text-price-numeral text-primary leading-none">4.92</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/ 5.0</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">99.4% Flawless Delivery Rate</span>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer shadow-sm">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Main Grid: Left Section (40%) & Right Section (60%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT: The Sweet Club Loyalty Ecosystem (5 cols on lg/xl) -->
+<div class="lg:col-span-5 flex flex-col space-y-space-md">
+<!-- Tier Overview Header & Progression Deck -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md space-y-space-md shadow-[0_4px_20px_-2px_rgba(44,30,20,0.06),0_2px_6px_-1px_rgba(44,30,20,0.04)] border border-outline-variant/30"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span><span class="font-title-md text-title-md text-on-surface">The Sweet Club Ecosystem</span></div><span class="font-label-sm text-label-sm text-on-surface-variant uppercase bg-surface-container px-space-sm py-0.5 rounded-full">3,442 Total Patrons</span></div><div class="space-y-space-sm"><div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm transition-all hover:shadow-md border border-outline-variant/30"><div class="flex items-start justify-between"><div class="space-y-0.5"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-title-md text-title-md text-on-surface">Bronze Pâtisserie</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase px-2 py-0.5 rounded-full bg-surface-container">1–2 Orders</span></div><p class="font-body-sm text-body-sm text-on-surface pt-1">Welcome 100 Sweet Coins, Standard Temperature Logistics, Digital Keepsake Box.</p></div><div class="text-right pl-space-sm shrink-0"><span class="font-price-numeral text-price-numeral text-on-surface">2,140</span><span class="block font-label-sm text-label-sm text-on-surface-variant uppercase">Patrons</span></div></div></div><div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm transition-all hover:shadow-md border border-outline-variant/30"><div class="flex items-start justify-between"><div class="space-y-0.5"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-outline"></span><span class="font-title-md text-title-md text-on-surface">Silver Confectioner</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase px-2 py-0.5 rounded-full bg-surface-container">3–5 Orders</span></div><p class="font-body-sm text-body-sm text-on-surface pt-1">5% Coins Cashback, Complimentary Inscription Plaque, Priority Morning Kitchen Slot.</p></div><div class="text-right pl-space-sm shrink-0"><span class="font-price-numeral text-price-numeral text-on-surface">890</span><span class="block font-label-sm text-label-sm text-on-surface-variant uppercase">Patrons</span></div></div></div><div class="relative bg-gradient-to-br from-tertiary-fixed/30 via-surface to-surface-container-low rounded-xl p-space-md shadow-md"><div class="absolute -top-3 right-space-md bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm uppercase px-space-sm py-0.5 rounded-full flex items-center gap-1 shadow-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">crown</span> Top Tier GMV Driver</div><div class="flex items-start justify-between pt-1"><div class="space-y-1"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span><span class="font-title-md text-title-md text-on-surface">Gold VIP Atelier Ambassador</span><span class="font-label-sm text-label-sm text-tertiary uppercase px-2 py-0.5 rounded-full bg-tertiary-fixed">6+ Orders</span></div><p class="font-body-sm text-body-sm text-on-surface font-medium">10% Coins Cashback, Guaranteed Free Midnight Delivery (₹199 waived), Personal Master Chef Concierge, 24k Gold leaf complimentary accent.</p><div class="flex items-center gap-space-xs pt-1"><span class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm uppercase bg-primary-fixed/40 px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Generates 48.6% of Monthly GMV</span></div></div><div class="text-right pl-space-sm shrink-0"><span class="font-price-numeral text-price-numeral text-tertiary">412</span><span class="block font-label-sm text-label-sm text-on-surface-variant uppercase">VIP Patrons</span></div></div></div></div></div>
+<!-- Live Patron Activity Feed Mini-Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md space-y-space-sm shadow-[0_4px_20px_-2px_rgba(44,30,20,0.06),0_2px_6px_-1px_rgba(44,30,20,0.04)] border border-outline-variant/30"><div class="flex items-center justify-between"><div class="space-y-0.5"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Sweet Coins Velocity</span><h2 class="font-title-md text-title-md text-on-surface">November 2026 Circulation</h2></div><div class="flex items-center gap-1 text-secondary font-label-sm text-label-sm bg-secondary-fixed/50 px-space-sm py-1 rounded-full"><span class="material-symbols-outlined text-[15px]">trending_up</span><span>62.3% Healthy</span></div></div><div class="grid grid-cols-2 gap-space-sm pt-space-xs"><div class="bg-surface-container p-space-sm rounded-lg"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant block">Coins Issued</span><span class="font-price-numeral text-price-numeral text-on-surface">1,48,200</span><span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">₹1,48,200 Gross Face Value</span></div><div class="bg-surface-container p-space-sm rounded-lg"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant block">Coins Redeemed</span><span class="font-price-numeral text-price-numeral text-primary">92,400</span><span class="font-body-sm text-body-sm text-on-surface font-semibold block mt-0.5">₹92,400 Confectionery Utility</span></div></div><div class="space-y-1 pt-space-xs"><div class="h-2.5 w-full bg-surface-container rounded-full overflow-hidden flex"><div class="h-full bg-primary-container" style="width: 62.3%"></div><div class="h-full bg-secondary-container" style="width: 37.7%"></div></div><div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant"><span>Redeemed (62.3%)</span><span>Active Patron Float (37.7%)</span></div></div><div class="pt-space-xs space-y-1.5"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Top Perks Claimed This Cycle</span><div class="flex items-center justify-between text-body-sm"><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="text-on-surface">Midnight Delivery Waiver</span></div><span class="font-label-md text-label-md text-on-surface">48% of total volume</span></div><div class="flex items-center justify-between text-body-sm"><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="text-on-surface">Artisanal Macaron Box Add-on</span></div><span class="font-label-md text-label-md text-on-surface">32% of total volume</span></div></div></div>
+</div>
+<!-- RIGHT: Live Delivery Feedback & Quality Resolution Desk (7 cols on lg/xl) -->
+<div class="lg:col-span-7 flex flex-col space-y-space-md">
+<!-- Desk Filter Bar & Polling Indicator -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_20px_-2px_rgba(44,30,20,0.06),0_2px_6px_-1px_rgba(44,30,20,0.04)] border border-outline-variant/30 space-y-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Live Polling — Synced 3 mins ago</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">SLA Target:</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-space-sm py-0.5 rounded-full">
+              Sub-20m Resolution
+            </span>
+</div>
+</div>
+<!-- Filter Pill Chips -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1" id="filterContainer">
+<button class="filter-tab active h-[38px] px-space-md rounded-full font-label-md text-label-md bg-primary-container text-on-primary shadow-sm transition-all cursor-pointer" onclick="setFilter('all', this)">
+            All Feedback (128)
+          </button>
+<button class="filter-tab h-[38px] px-space-md rounded-full font-label-md text-label-md bg-surface text-on-surface hover:bg-surface-container transition-all cursor-pointer" onclick="setFilter('five-star', this)">
+            5-Star Celebrations (114)
+          </button>
+<button class="filter-tab h-[38px] px-space-md rounded-full font-label-md text-label-md bg-surface text-error hover:bg-error-container/40 transition-all cursor-pointer flex items-center gap-1" onclick="setFilter('flagged', this)">
+<span>Flagged / Needs Attention (3)</span>
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+</button>
+<button class="filter-tab h-[38px] px-space-md rounded-full font-label-md text-label-md bg-surface text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer" onclick="setFilter('transit', this)">
+            Partner Transit Disputes (2)
+          </button>
+</div>
+</div>
+<!-- Feedback Stream -->
+<div class="space-y-space-md" id="feedbackStream">
+<!-- CARD 1: 5.0 Star Celebration (Positive) -->
+<div class="feedback-card five-star bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_20px_-2px_rgba(44,30,20,0.06),0_2px_6px_-1px_rgba(44,30,20,0.04)] border border-outline-variant/30 transition-all hover:shadow-md space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container shadow-inner">
+<img class="w-full h-full object-cover" data-alt="High-definition close-up photograph of a luxury Belgian dark chocolate truffle celebration cake placed upon an ivory marble table with warm glowing candlelight and an impeccably written edible 24k gold leaf chocolate plaque reading Happy 30th Rhea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuUedB1R3_x8hYsJejh0XeJlf72wesgfkpNQ9O9_OTHY2B1lw1k_p_6IUSMoiy1SeccLsQa1DOhf41VTht1UBstTbu43q8zFX7t1Cr_c2J0rOasEmIRq12MZ1JEMTx5JdMxG4ijXkZdvrvnAl94skDCLJwBw6BBw4gynEdvH9ExDWlRqGVrDJuiQUjgcRb1al-Y4zZHDjs6i8AZOnGfm_Yor0mPnYFeuxT7aBtwNU">
+</div>
+<div class="space-y-0.5">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface">Neha K.</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Verified Gifter
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Order #CP-9038</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-secondary">5.0 Flawless</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Bengaluru (Indiranagar Hub)</span>
+</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Delivered 11:55 PM</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<p class="font-body-md text-body-md text-on-surface font-medium italic">
+              “The midnight surprise in Bengaluru was delivered right at 11:55 PM! Cake was moist, perfectly cold, and the gold lettering was gorgeous. My sister was in tears of joy. 10/10!”
+            </p>
+</div>
+<!-- Metadata Pill Line -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="bg-surface-container px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">directions_car</span>
+                Chauffeur Anil S. (Van #B-04)
+              </span>
+<span class="bg-surface-container px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">bakery_dining</span>
+                Partner: The French Loaf Atelier
+              </span>
+<span class="bg-surface-container px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">ac_unit</span>
+                4.2°C Maintained
+              </span>
+</div>
+<button class="h-[42px] px-space-md rounded-full bg-secondary-fixed text-on-secondary-fixed-variant hover:bg-secondary hover:text-on-secondary font-label-sm text-label-sm uppercase tracking-wider transition-all flex items-center gap-space-xs cursor-pointer shadow-xs" onclick="rewardReview(this, 'CP-9038')">
+<span class="material-symbols-outlined text-[16px]">celebration</span>
+<span>Send Note &amp; 100 Sweet Coins</span>
+</button>
+</div>
+</div>
+<!-- CARD 2: 2.0 Star Flagged Quality Escalation (Urgent Attention) -->
+<div class="feedback-card flagged bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_20px_-2px_rgba(44,30,20,0.06),0_2px_6px_-1px_rgba(44,30,20,0.04)] border border-outline-variant/30 space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Customer photo uploaded to portal showing an artisan chocolate cake inside an opened presentation box with a minor corner smudge in the chocolate ganache glaze and a slightly tilted sugar plaque" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_j5cCRtGWY8JiDqcpFWhTcPg9tAMapJ6-JWu97f8-37nFsjBRu8gTyXr4fDCIEoXLJj_jORo5SyiamvRsDZoUgk9yJxccVjEXlJKxHhYZ2SPvqvBbxZjZgFvviXcXM3H404Q9bDdfywoMpHXFaLIIPwtx6b3xI7uia__u-_ZjgKo_JpDL1im_Sj5_cxyHqUBzpLsdL2I2rdLMgW6DojdRYEDN0jwqYol9VNLpp6I">
+<span class="absolute bottom-0 right-0 bg-error text-on-error font-label-sm text-[9px] px-1 rounded-tl-sm">ISSUE</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface">Kabir Malhotra</span>
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-bold">
+                    Escalation Active
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Order #CP-9014</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex text-tertiary-container">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-error">2.0 Quality Breach</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Delhi NCR (Vasant Vihar)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-error-container/40 text-on-error-container px-space-sm py-1 rounded-full font-label-sm text-label-sm font-semibold shrink-0">
+<span class="material-symbols-outlined text-[16px] text-error">timer</span>
+<span>SLA: 18 mins remaining</span>
+</div>
+</div>
+<!-- Review Quote -->
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<p class="font-body-md text-body-md text-on-surface font-medium">
+              “Cake tasted heavenly, but there was slight damage on the frosting corner during bike delivery in Delhi. Plaque was slightly crooked. Not acceptable for an ₹1,800 luxury cake.”
+            </p>
+</div>
+<!-- Root Cause Telemetry Box -->
+<div class="bg-surface-container-high p-space-sm rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-space-xs border border-outline-variant/30">
+<div class="flex items-center gap-space-xs text-on-surface font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+<span><strong class="font-bold text-on-surface">Root Cause Telemetry:</strong> Bike transit over Outer Ring Rd segment • Cold maintained (5.1°C), but <strong class="font-bold text-error">G-Force Shock: 2.8G</strong> registered in sensor box.</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Partner: Connaught Bakehouse</span>
+</div>
+<!-- Rapid One-Click Quality Resolution Desk (Action Drawer) -->
+<div class="bg-surface-container-high rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5 font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-primary text-[18px]">bolt</span>
+                Rapid One-Click Quality Resolution
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Director Authority Pre-Approved</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-xs pt-1">
+<!-- Action 1: Instant 50% Refund -->
+<button class="h-[48px] px-space-sm rounded-lg bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider hover:bg-primary-container transition-all flex flex-col items-center justify-center cursor-pointer shadow-sm active:scale-95 font-bold" onclick="handleEscalation(this, 'refund', 'CP-9014')">
+<span class="font-bold">Issue Instant 50% Refund</span>
+<span class="text-[10px] text-on-primary font-semibold">₹900 directly to Wallet</span>
+</button>
+<!-- Action 2: Apology Box + Coins -->
+<button class="h-[48px] px-space-sm rounded-lg bg-surface text-on-surface hover:bg-surface-container-lowest font-label-sm text-label-sm uppercase tracking-wider transition-all flex flex-col items-center justify-center cursor-pointer shadow-xs active:scale-95 font-bold border border-outline-variant/30" onclick="handleEscalation(this, 'apology', 'CP-9014')">
+<span class="font-bold">Send Apology Box</span>
+<span class="text-[10px] text-on-surface font-semibold">+ 500 Sweet Coins Auto-credit</span>
+</button>
+<!-- Action 3: Partner Penalty -->
+<button class="h-[48px] px-space-sm rounded-lg bg-surface text-error hover:bg-error-container font-label-sm text-label-sm uppercase tracking-wider transition-all flex flex-col items-center justify-center cursor-pointer shadow-xs active:scale-95 font-bold border border-outline-variant/30" onclick="handleEscalation(this, 'penalty', 'CP-9014')">
+<span class="font-bold">Apply Transit Penalty</span>
+<span class="text-[10px] text-error font-semibold">Deduct ₹450 from partner payout</span>
+</button>
+</div>
+<div class="hidden text-center py-1 text-secondary font-label-sm text-label-sm font-semibold uppercase tracking-wider" id="escalationStatus-CP-9014">
+              ✓ Action Recorded &amp; Transmitted to Delhi Logistics Desk
+            </div>
+</div>
+</div>
+<!-- CARD 3: 5.0 Star Corporate Praise -->
+<div class="feedback-card five-star bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_20px_-2px_rgba(44,30,20,0.06),0_2px_6px_-1px_rgba(44,30,20,0.04)] border border-outline-variant/30 transition-all hover:shadow-md space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Corporate boardroom table display showing twelve individually sealed bespoke Cake Planet ivory pastry boxes with rich raspberry satin ribbons and gold foiled company branding seals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrRpV_3uDWcuUyb3hoS7jZ_UOn_n7ApGK2PsNtU3B1NSRzp8Kcs-jvteNZuYnugDBOhoxbdpi9xmtCycRFUIkW39GnVuG5oU4xT4rubBVpcBhP6WrGL6Frdid3GtaUOFBlca9CZG6DhHWcHbV670LOntdzI4iPCD8oOZTHGmXt5Nq4-Fh4r_xeWBtRDCoeSo6qJv_dii-PI0Slw1MDFw8dD790DFMYH9gsUxPoV3Y">
+</div>
+<div class="space-y-0.5">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface">Tanya Shroff</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-bold px-2 py-0.5 rounded-full">
+                    Director of People @ FinEdge
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Order #CP-8992</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-secondary">5.0 Corporate Masterpiece</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mumbai (BKC Hub)</span>
+</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Delivered Yesterday 2:00 PM</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<p class="font-body-md text-body-md text-on-surface font-medium italic">
+              “Flawless corporate delivery. Every single box arrived chilled with pristine ribbon seals. Cake Planet is now our permanent quarterly gifting partner.”
+            </p>
+</div>
+<!-- Metadata Pill Line -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="bg-surface-container px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">corporate_fare</span>
+                12 Boxes Bulk Hamper
+              </span>
+<span class="bg-surface-container px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">inventory_2</span>
+                Custom FinEdge Gold Seals
+              </span>
+</div>
+<button class="h-[42px] px-space-md rounded-full bg-surface-container-highest text-on-surface hover:bg-tertiary-fixed hover:text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider transition-all flex items-center gap-space-xs cursor-pointer shadow-xs" onclick="inviteCorporate(this)">
+<span class="material-symbols-outlined text-[16px]">card_membership</span>
+<span>Invite to Corporate VIP Tier &amp; Send Hamper</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Resolution Metrics Footer Strip -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_20px_-2px_rgba(44,30,20,0.06),0_2px_6px_-1px_rgba(44,30,20,0.04)] border border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex flex-wrap items-center gap-space-lg text-on-surface-variant"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[20px]">speed</span><span class="font-body-sm text-body-sm">Avg Escalation Resolution Time:</span><span class="font-label-md text-label-md font-bold text-on-surface">14 mins</span><span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-1.5 py-0.5 rounded">6m under target</span></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">loyalty</span><span class="font-body-sm text-body-sm">Patron Retention Post-Resolution:</span><span class="font-label-md text-label-md font-bold text-on-surface">88.2%</span><span class="font-label-sm text-label-sm text-primary bg-primary-fixed/40 px-1.5 py-0.5 rounded">+4.1% MoM</span></div></div><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Automated Webhook Dispatch: Active</span></div></div>
+<!-- Micro-interactions Script -->
+<script>
+    function setFilter(type, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        b.classList.add('bg-surface', 'text-on-surface');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      btn.classList.remove('bg-surface', 'text-on-surface');
+
+      const cards = document.querySelectorAll('.feedback-card');
+      cards.forEach(card => {
+        if (type === 'all') {
+          card.style.display = 'flex';
+        } else if (type === 'five-star') {
+          card.style.display = card.classList.contains('five-star') ? 'flex' : 'none';
+        } else if (type === 'flagged') {
+          card.style.display = card.classList.contains('flagged') ? 'flex' : 'none';
+        } else if (type === 'transit') {
+          // Flagged card has transit issues
+          card.style.display = card.classList.contains('flagged') ? 'flex' : 'none';
+        }
+      });
+    }
+
+    function handleEscalation(button, action, orderId) {
+      const parent = button.parentElement;
+      const statusText = document.getElementById('escalationStatus-' + orderId);
+      
+      button.classList.add('opacity-50', 'pointer-events-none');
+      if (action === 'refund') {
+        button.innerHTML = '<span class="font-bold">✓ ₹900 Refund Initiated</span><span class="text-[10px]">API Success</span>';
+      } else if (action === 'apology') {
+        button.innerHTML = '<span class="font-bold">✓ Macaron Box Queued</span><span class="text-[10px]">Dispatched for 10 AM</span>';
+      } else if (action === 'penalty') {
+        button.innerHTML = '<span class="font-bold">✓ ₹450 Deducted</span><span class="text-[10px]">Settlement Adjusted</span>';
+      }
+
+      if (statusText) {
+        statusText.classList.remove('hidden');
+      }
+    }
+
+    function rewardReview(btn, orderId) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span><span>Credited 100 Coins to Neha</span>';
+      btn.classList.remove('bg-secondary-fixed', 'text-on-secondary-fixed-variant');
+      btn.classList.add('bg-surface-container', 'text-secondary', 'pointer-events-none');
+    }
+
+    function inviteCorporate(btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">done_all</span><span>Corporate Atelier Invite Sent</span>';
+      btn.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed-variant', 'pointer-events-none');
+    }
+
+    function triggerFestivalDrops() {
+      const btn = document.getElementById('campaignBtn');
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Dispatched to 412 VIPs...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span><span>1,03,000 Coins Deposited</span>';
+        btn.classList.remove('bg-primary-container');
+        btn.classList.add('bg-secondary', 'text-on-secondary', 'pointer-events-none');
+      }, 1200);
+    }
+  </script>
+</div></div></main><footer class="w-full bg-surface-container-low shadow-[0_-8px_32px_0_rgba(42,30,23,0.04)] py-space-lg transition-all" style="padding-left: 260px; background-color: rgb(252, 250, 246); border-top: 1px solid rgb(238, 233, 223);" id="appFooter"><div class="max-w-[1360px] mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Cake Planet</span><span class="font-body-sm text-body-sm">— Haute Pâtisserie &amp; Luxury Confectionery Operations</span></div><div class="flex items-center gap-space-lg font-label-sm text-label-sm uppercase tracking-wider"><span>Global Temperature Log: Normal</span><span>Sync: Instantaneous</span><span>Atelier v4.8</span></div></div></footer>
+
+
+
+<script>function toggleSidebarCollapse() { const sidebar = document.getElementById('appSidebar'); const header = document.getElementById('appHeader'); const main = document.getElementById('appMain'); const footer = document.getElementById('appFooter'); const toggleIcon = document.getElementById('sidebarToggleIcon'); const textItems = sidebar.querySelectorAll('.sidebar-text-item'); const headers = sidebar.querySelectorAll('.sidebar-header-label'); const badges = sidebar.querySelectorAll('.sidebar-badge'); const isCollapsed = sidebar.classList.contains('w-[72px]'); if (isCollapsed) { sidebar.classList.remove('w-[72px]'); sidebar.classList.add('w-[260px]'); if (header) header.style.left = '260px'; if (main) main.style.paddingLeft = '260px'; if (footer) footer.style.paddingLeft = '260px'; if (toggleIcon) toggleIcon.textContent = 'first_page'; textItems.forEach(el => el.classList.remove('hidden')); headers.forEach(el => el.classList.remove('hidden')); badges.forEach(el => el.classList.remove('hidden')); } else { sidebar.classList.remove('w-[260px]'); sidebar.classList.add('w-[72px]'); if (header) header.style.left = '72px'; if (main) main.style.paddingLeft = '72px'; if (footer) footer.style.paddingLeft = '72px'; if (toggleIcon) toggleIcon.textContent = 'last_page'; textItems.forEach(el => el.classList.add('hidden')); headers.forEach(el => el.classList.add('hidden')); badges.forEach(el => el.classList.add('hidden')); } }</script>
+
+
+
+
+
+
+
+</body></html>

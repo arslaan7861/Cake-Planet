@@ -1,0 +1,81 @@
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.env/
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+secrets.yml
+secrets.prod.yml
+secrets.yaml
+*.pem
+*.key
+*.cert
+*.crt
+!secrets.example.yml
+!.env.example
+
+# IDE & Editor Configs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Testing & Coverage
+.coverage
+.coverage.*
+.pytest_cache/
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+coverage.xml
+
+# Logs
+*.log
+logs/
+
+# Database & Persistent Volumes
+postgres_data/
+redis_data/
+*.sqlite3
+*.db
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Agents local configurations
+.agents/

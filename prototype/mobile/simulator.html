@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cake Planet — Native Mobile Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .hardware-frame {
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-[#1C1C17] text-white font-sans antialiased min-h-screen flex flex-col items-center justify-between p-4 sm:p-6">
+
+  <!-- TOP SIMULATOR CONTROLS -->
+  <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-4 py-3 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <a href="../index.html" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors" title="Back to Launchpad">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      </a>
+      <span class="font-serif text-lg font-bold text-[#FFD9DC]">Native Mobile Simulator</span>
+      <span class="text-xs px-2 py-0.5 rounded-full bg-white/10 text-gray-300 font-mono">Isolated Mobile Engine</span>
+    </div>
+
+    <!-- DEVICE & SCREEN SWITCHER -->
+    <div class="flex items-center gap-3">
+      <div class="inline-flex p-1 rounded-full bg-white/10 border border-white/15">
+        <button id="btnMobile" onclick="setDevice('mobile')" class="px-3 py-1 rounded-full text-xs font-bold bg-[#971739] text-white transition-all flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">smartphone</span>
+          <span>iPhone (390px)</span>
+        </button>
+        <button id="btnTablet" onclick="setDevice('tablet')" class="px-3 py-1 rounded-full text-xs font-bold text-gray-300 hover:text-white transition-all flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">tablet_mac</span>
+          <span>iPad (834px)</span>
+        </button>
+      </div>
+
+      <!-- Quick Screen Jump Dropdown -->
+      <select onchange="changeScreen(this.value)" class="bg-white/10 border border-white/20 rounded-full px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#971739]">
+        <option value="home.html" class="bg-gray-900">1. Mobile Home Feed</option>
+        <option value="builder.html" class="bg-gray-900">2. Cake Customizer</option>
+        <option value="cart.html" class="bg-gray-900">3. Celebration Bag</option>
+        <option value="tracker.html" class="bg-gray-900">4. Live Order Tracker</option>
+        <option value="rider-inspection.html" class="bg-gray-900">5. Rider Fragile Inspection</option>
+        <option value="rider-delivery.html" class="bg-gray-900">6. Rider GPS Navigation</option>
+        <option value="index.html" class="bg-gray-900">7. Customer WhatsApp Login</option>
+        <option value="staff-login.html" class="bg-gray-900">8. Rider Staff Login</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- DEVICE FRAME SIMULATOR -->
+  <main class="flex-1 flex items-center justify-center py-6 w-full">
+    <div id="deviceFrame" class="hardware-frame w-[390px] h-[812px] bg-black rounded-[52px] p-3 shadow-[0_25px_70px_rgba(0,0,0,0.8),0_0_0_12px_#2A1E17] relative flex flex-col overflow-hidden border-4 border-gray-800">
+      
+      <!-- Top Speaker & Dynamic Island -->
+      <div class="absolute top-4 left-1/2 transform -translate-x-1/2 z-50 flex items-center justify-center">
+        <div class="w-28 h-6 bg-black rounded-full flex items-center justify-between px-3 border border-white/10 shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#111] border border-white/10"></span>
+          <span class="w-2 h-2 rounded-full bg-[#3c6848] animate-pulse"></span>
+        </div>
+      </div>
+
+      <!-- Phone Screen Viewport -->
+      <div class="w-full h-full rounded-[40px] overflow-hidden bg-[#FDF9F1] relative">
+        <iframe id="screenFrame" src="home.html" title="Cake Planet Native Mobile App"></iframe>
+      </div>
+
+      <!-- Bottom iOS Home Indicator Bar -->
+      <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-white/40 rounded-full z-50 pointer-events-none"></div>
+    </div>
+  </main>
+
+  <footer class="text-xs text-gray-500 py-2">
+    Rendered inside hardware simulation container with isolated mobile Web Components (<code class="text-gray-400">&lt;cake-mobile-header&gt;</code> & <code class="text-gray-400">&lt;cake-mobile-nav&gt;</code>).
+  </footer>
+
+  <script>
+    function setDevice(type) {
+      const frame = document.getElementById('deviceFrame');
+      const btnM = document.getElementById('btnMobile');
+      const btnT = document.getElementById('btnTablet');
+      if (type === 'tablet') {
+        frame.style.width = '834px';
+        frame.style.height = '920px';
+        btnT.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#971739] text-white transition-all flex items-center gap-1';
+        btnM.className = 'px-3 py-1 rounded-full text-xs font-bold text-gray-300 hover:text-white transition-all flex items-center gap-1';
+      } else {
+        frame.style.width = '390px';
+        frame.style.height = '812px';
+        btnM.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#971739] text-white transition-all flex items-center gap-1';
+        btnT.className = 'px-3 py-1 rounded-full text-xs font-bold text-gray-300 hover:text-white transition-all flex items-center gap-1';
+      }
+    }
+
+    function changeScreen(url) {
+      document.getElementById('screenFrame').src = url;
+    }
+  </script>
+</body>
+</html>

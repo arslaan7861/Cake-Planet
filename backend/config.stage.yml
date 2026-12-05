@@ -1,0 +1,33 @@
+app:
+  name: "My App - Stage"
+  api_v1_str: "/api/v1"
+  algorithm: "HS256"
+  access_token_expire_minutes: 60
+  cors_origins:
+    - "https://staging.example.com"
+    - "https://www.staging.example.com"
+  cookie_name: "app_access_token_stage"
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "app_db_stage"
+  user: "postgres"
+  password: ""
+
+redis:
+  host: "localhost"
+  port: 6379
+  db: 1
+
+oauth:
+  google_client_id: ""
+  google_client_secret: ""
+  google_redirect_uri: "https://staging.example.com/api/v1/auth/oauth/google/callback"
+
+smtp:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  smtp_user: ""
+  smtp_password: ""
+  smtp_from_email: "noreply@staging.example.com"

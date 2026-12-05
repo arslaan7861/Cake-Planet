@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cake Planet — Prototype Suite Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#971739",
+            "primary-container": "#b8324f",
+            "surface": "#fdf9f1",
+            "on-surface": "#1c1c17",
+            "on-surface-variant": "#584143",
+            "secondary": "#3c6848"
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#FDFBF7] text-[#1C1C17] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#FFD9DC] selection:text-[#971739]">
+
+  <!-- TOP HEADER -->
+  <header class="w-full border-b border-[#E8DFD1] bg-[#FDF9F1]/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🎂</span>
+        <div class="flex flex-col">
+          <span class="font-serif text-2xl font-bold tracking-tight text-[#971739]">Cake Planet</span>
+          <span class="text-[10px] tracking-widest text-[#584143] uppercase font-semibold">Modular Web Components Prototype Suite</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#3c6848] animate-pulse"></span>
+        <span class="text-xs font-bold text-[#3c6848] uppercase tracking-wider">Clean Architecture • Zero Sharing</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAUNCH CARDS -->
+  <main class="max-w-6xl mx-auto px-6 py-12 flex-1 w-full">
+    <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#971739] bg-[#FFD9DC]/50 px-3 py-1 rounded-full">3 Isolated Platform Portals</span>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-[#1C1C17] tracking-tight">Interactive Prototype Hub</h1>
+      <p class="text-sm text-[#584143] leading-relaxed">
+        Select a portal below. Each portal has its own isolated folder, native Web Components (<code class="bg-[#EFE7DA] px-1 py-0.5 rounded text-xs">&lt;cake-*&gt;</code>), and dedicated styling matching the Stitch designs 1:1.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- CARD 1: STOREFRONT -->
+      <a href="storefront/index.html" class="group bg-white rounded-3xl p-8 border border-[#E8DFD1] shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#FFD9DC]/60 text-[#971739] flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">storefront</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-[#971739] block">Customer Facing</span>
+            <h3 class="font-serif text-2xl font-bold text-[#1C1C17] group-hover:text-[#971739] transition-colors">1. Web Storefront</h3>
+          </div>
+          <p class="text-xs text-[#584143] leading-relaxed">
+            Full-screen web application. Features reusable <code class="text-[#971739]">&lt;cake-storefront-header&gt;</code>, <code class="text-[#971739]">&lt;cake-storefront-footer&gt;</code>, dynamic multi-city modal, and cake customizer.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-[#E8DFD1]/60 flex items-center justify-between text-xs font-bold text-[#971739]">
+          <span>Launch Web Storefront</span>
+          <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </div>
+      </a>
+
+      <!-- CARD 2: ADMIN CRM -->
+      <a href="admin/index.html" class="group bg-white rounded-3xl p-8 border border-[#E8DFD1] shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#BDEEC6]/60 text-[#3C6848] flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">admin_panel_settings</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-[#3C6848] block">Operations & CRM</span>
+            <h3 class="font-serif text-2xl font-bold text-[#1C1C17] group-hover:text-[#3C6848] transition-colors">2. Admin Dashboard</h3>
+          </div>
+          <p class="text-xs text-[#584143] leading-relaxed">
+            Full-screen operational CRM. Powered by <code class="text-[#3C6848]">&lt;cake-admin-sidebar&gt;</code>, <code class="text-[#3C6848]">&lt;cake-admin-topbar&gt;</code>, live dispatch desk, dynamic pricing matrix, and occasion calendar.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-[#E8DFD1]/60 flex items-center justify-between text-xs font-bold text-[#3C6848]">
+          <span>Launch Admin Portal</span>
+          <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </div>
+      </a>
+
+      <!-- CARD 3: NATIVE MOBILE SIMULATOR -->
+      <a href="mobile/simulator.html" class="group bg-white rounded-3xl p-8 border border-[#E8DFD1] shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#FFDEA8]/60 text-[#855E00] flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[32px]">smartphone</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-[#855E00] block">Device Shell Frame</span>
+            <h3 class="font-serif text-2xl font-bold text-[#1C1C17] group-hover:text-[#855E00] transition-colors">3. Native Mobile App</h3>
+          </div>
+          <p class="text-xs text-[#584143] leading-relaxed">
+            Rendered inside realistic phone & tablet hardware frames. Powered by <code class="text-[#855E00]">&lt;cake-mobile-header&gt;</code> and <code class="text-[#855E00]">&lt;cake-mobile-nav&gt;</code> with live inspection checklist.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-[#E8DFD1]/60 flex items-center justify-between text-xs font-bold text-[#855E00]">
+          <span>Launch Mobile Simulator</span>
+          <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full border-t border-[#E8DFD1] py-8 text-center text-xs text-[#584143]">
+    Cake Planet Prototype Suite • 100% Native Web Components • Preserves Stitch Fidelity
+  </footer>
+
+</body>
+</html>

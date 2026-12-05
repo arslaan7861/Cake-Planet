@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary": "#664800",
+          "primary-fixed-dim": "#ffb2ba",
+          "surface-container": "#f1ede6",
+          "surface": "#fdf9f1",
+          "on-error": "#ffffff",
+          "tertiary-fixed": "#ffdea8",
+          "surface-container-high": "#ece8e0",
+          "on-tertiary-container": "#ffdfaa",
+          "on-primary-container": "#ffdbdd",
+          "primary-container": "#b8324f",
+          "tertiary-container": "#855e00",
+          "secondary-fixed-dim": "#a2d2ab",
+          "on-tertiary-fixed-variant": "#5e4200",
+          "on-primary-fixed": "#400011",
+          "surface-variant": "#e6e2da",
+          "primary": "#971739",
+          "secondary-fixed": "#bdeec6",
+          "on-secondary-fixed-variant": "#244f32",
+          "surface-dim": "#dddad2",
+          "error-container": "#ffdad6",
+          "inverse-on-surface": "#f4f0e8",
+          "surface-container-low": "#f7f3eb",
+          "on-primary": "#ffffff",
+          "inverse-surface": "#31302b",
+          "on-secondary": "#ffffff",
+          "outline-variant": "#dfbfc1",
+          "on-background": "#1c1c17",
+          "surface-container-highest": "#e6e2da",
+          "on-surface-variant": "#584143",
+          "tertiary-fixed-dim": "#f2be5e",
+          "on-primary-fixed-variant": "#8e0d32",
+          "primary-fixed": "#ffd9dc",
+          "background": "#fdf9f1",
+          "surface-bright": "#fdf9f1",
+          "inverse-primary": "#ffb2ba",
+          "outline": "#8b7073",
+          "on-surface": "#1c1c17",
+          "on-secondary-fixed": "#00210d",
+          "secondary": "#3c6848",
+          "surface-tint": "#af2b49",
+          "error": "#ba1a1a",
+          "surface-container-lowest": "#ffffff",
+          "on-error-container": "#93000a",
+          "on-secondary-container": "#426e4e",
+          "secondary-container": "#bdeec6",
+          "on-tertiary": "#ffffff",
+          "on-tertiary-fixed": "#271900"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-xl": "2.5rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "margin": "3rem",
+          "gutter-mobile": "1rem",
+          "margin-mobile": "1.25rem"
+        },
+        "fontFamily": {
+          "display-md": [
+            "Playfair Display"
+          ],
+          "price-numeral": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "title-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg-mobile": [
+            "Playfair Display"
+          ],
+          "title-md": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg": [
+            "Playfair Display"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Playfair Display"
+          ],
+          "headline-md": [
+            "Playfair Display"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "display-md-mobile": [
+            "Playfair Display"
+          ],
+          "headline-lg": [
+            "Playfair Display"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "display-md": [
+            "44px",
+            {
+              "lineHeight": "52px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "price-numeral": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "title-lg": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "38px",
+            {
+              "lineHeight": "46px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "title-md": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "56px",
+            {
+              "lineHeight": "64px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "26px",
+            {
+              "lineHeight": "34px",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "17px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-md-mobile": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between selection:bg-primary selection:text-on-primary"><header class="w-full bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(42,30,23,0.04)]"><div class="max-w-7xl mx-auto px-gutter-mobile lg:px-margin h-20 flex items-center justify-between"><a class="flex items-center gap-space-sm group" href="#"><div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center transition-transform group-hover:scale-105 shadow-[0_4px_12px_-2px_rgba(184,50,79,0.25)]"><span class="material-symbols-outlined text-[22px]">cake</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">Cake Planet</span><span class="font-label-sm text-label-sm uppercase text-on-surface-variant -mt-1 tracking-wider">Haute Pâtisserie Atelier</span></div></a><div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-secondary-container text-on-secondary-container"><span class="material-symbols-outlined text-[16px]">lock</span><span class="font-label-sm text-label-sm uppercase">256-Bit SSL Atelier Protection</span></div></div></header><main class="flex-1 w-full max-w-7xl mx-auto px-gutter-mobile lg:px-margin py-space-xl flex items-center justify-center"><div class="flex flex-col w-full items-center justify-center relative">
+<!-- Ambient Gastronomic Backdrop Glows -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[360px] bg-gradient-to-b from-primary-fixed/30 via-tertiary-fixed/20 to-transparent blur-3xl pointer-events-none rounded-full"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 bg-secondary-container/30 blur-2xl pointer-events-none rounded-full"></div>
+<div class="absolute -bottom-16 -left-20 w-80 h-80 bg-primary/10 blur-2xl pointer-events-none rounded-full"></div>
+<!-- Primary Luxury Authentication Card Container -->
+<div class="relative w-full max-w-[580px] bg-surface-container-lowest rounded-xl shadow-[0_20px_50px_-12px_rgba(42,30,23,0.12),0_4px_16px_-4px_rgba(42,30,23,0.06)] p-6 sm:p-10 my-4 sm:my-8 transition-all duration-300">
+<!-- Top Brand Crest & Official Portal Badge Header -->
+<div class="flex flex-col items-center text-center space-y-3">
+<!-- Seal / Artisanal Monogram Crest -->
+<div class="relative flex items-center justify-center w-16 h-16 rounded-full bg-surface-container shadow-[0_4px_16px_rgba(69,52,41,0.08)] group">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-inner">
+<span class="material-symbols-outlined text-[26px]">local_shipping</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Security Sub-Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold">Internal Staff &amp; Delivery Fleet Portal</span>
+</div>
+<!-- Card Titles -->
+<div class="space-y-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Staff &amp; Fleet Access</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mx-auto">
+          Sign in with your registered corporate work email to access your regional station.
+        </p>
+</div>
+</div>
+<!-- Live Routing Simulation Banner (Interactive Indicator) -->
+<div class="mt-6 p-3.5 rounded-lg bg-surface-container-low transition-all duration-300 flex items-center justify-between" id="roleNotification">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse" id="roleBadgePulse"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Active Detection State</span>
+<span class="font-title-md text-title-md text-primary font-bold" id="roleDetectedName">Standard Fleet &amp; Atelier SSO</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container-highest text-on-surface font-mono" id="roleTerminalCode">
+        AUTH-GATE-01
+      </span>
+</div>
+<!-- Authentication Form -->
+<form class="mt-6 space-y-5" id="authForm" onsubmit="event.preventDefault(); simulateSignIn();">
+<!-- Corporate Email Input -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold" for="workEmail">
+            Work Email Address
+          </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SSO Integrated</span>
+</div>
+<div class="relative rounded-lg bg-surface-container-lowest shadow-sm transition-all focus-within:ring-2 focus-within:ring-primary/25">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<input class="w-full pl-11 pr-4 py-3 rounded-lg bg-transparent font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none" id="workEmail" oninput="handleEmailInput(this.value)" placeholder="e.g., name@cakeplanet.com or rider@cakeplanet.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Input with Interactive Visibility Toggle -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold" for="passwordField">
+            Atelier Password
+          </label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors" href="#">
+            Forgot password / Contact IT Desk
+          </a>
+</div>
+<div class="relative rounded-lg bg-surface-container-lowest shadow-sm transition-all focus-within:ring-2 focus-within:ring-primary/25">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="w-full pl-11 pr-11 py-3 rounded-lg bg-transparent font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none" id="passwordField" placeholder="Enter workstation passphrase" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-on-surface-variant hover:text-on-surface transition-colors focus:outline-none" id="togglePasswordBtn" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="passwordEyeIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Checkbox & Helper Options -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary/30 accent-primary cursor-pointer" id="rememberDevice" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Remember this workstation for 30 days</span>
+</label>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[14px]">shield</span> Hardware Bound
+        </span>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-2">
+<button class="group relative w-full h-12 px-7 rounded-full bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider font-semibold shadow-[0_10px_25px_-5px_rgba(151,23,57,0.35)] hover:bg-[#851432] active:scale-[0.99] transition-all flex items-center justify-center gap-2" id="submitButton" type="submit">
+<span id="buttonText">Sign In &amp; Resolve Workspace →</span>
+<span class="hidden material-symbols-outlined animate-spin text-[20px]" id="buttonSpinner">sync</span>
+</button>
+</div>
+</form>
+<!-- Dynamic Role Resolution & Redirection Notice Box -->
+<div class="mt-6 rounded-lg bg-surface-container p-4">
+<div class="flex items-start gap-3">
+<div class="p-1.5 rounded-full bg-primary-fixed text-on-primary-fixed shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-2">
+            Dynamic Workspace Routing
+          </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Our system automatically detects your assigned role (<strong class="text-on-surface font-semibold">Super Admin</strong>, <strong class="text-on-surface font-semibold">Dispatch Controller</strong>, <strong class="text-on-surface font-semibold">Kitchen Manager</strong>, or <strong class="text-on-surface font-semibold">Delivery Partner</strong>) and routes you to your authorized terminal.
+          </p>
+</div>
+</div>
+</div>
+<!-- Interactive Role Routing Simulator Pills -->
+<div class="mt-6 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-medium">Quick SSO Role Switcher (Preview)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tap to autofill</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<!-- Pill 1: Super Admin -->
+<button class="px-3 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface text-left transition-all flex items-center justify-center sm:justify-start gap-2 group shadow-sm" onclick="applyRolePreset('admin@cakeplanet.com', 'Super Admin Atelier HQ', 'HQ-SUPER-01', 'executive')" type="button">
+<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+<span class="font-label-sm text-label-sm font-semibold truncate">Super Admin</span>
+</button>
+<!-- Pill 2: Kitchen Lead -->
+<button class="px-3 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface text-left transition-all flex items-center justify-center sm:justify-start gap-2 group shadow-sm" onclick="applyRolePreset('bandra.lead@cakeplanet.com', 'Bandra Central Kitchen', 'KITCHEN-MUM-04', 'bakery_dining')" type="button">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shrink-0"></span>
+<span class="font-label-sm text-label-sm font-semibold truncate">Bandra Kitchen</span>
+</button>
+<!-- Pill 3: Delivery Partner -->
+<button class="px-3 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface text-left transition-all flex items-center justify-center sm:justify-start gap-2 group shadow-sm" onclick="applyRolePreset('fleet.rider42@cakeplanet.com', 'Express Cold-Chain Fleet', 'RIDER-NODE-42', 'moped')" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+<span class="font-label-sm text-label-sm font-semibold truncate">Delivery Partner</span>
+</button>
+</div>
+</div>
+<!-- Navigation Back Link -->
+<div class="mt-8 pt-6 border-t-0 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors group" href="../01_web_customer_login/code.html">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Back to Customer Shopping Login</span>
+</a>
+<!-- Dispatch Dispatch Status Pin -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm">Dispatch Gate: Mumbai • Paris • Tokyo</span>
+</div>
+</div>
+</div>
+<!-- Regional Fleet Security Footer Note -->
+<div class="max-w-md mx-auto text-center mt-2 mb-4 space-y-1 text-on-surface-variant">
+<p class="font-body-sm text-body-sm">
+      Protected by Cake Planet Biometric &amp; Multi-Factor Authentication. Unauthorized access to confectionery batch or delivery routing logs is strictly prohibited.
+    </p>
+</div>
+</div>
+<script>
+  function togglePassword() {
+    const passwordInput = document.getElementById('passwordField');
+    const eyeIcon = document.getElementById('passwordEyeIcon');
+    if (!passwordInput || !eyeIcon) return;
+    
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      eyeIcon.textContent = 'visibility_off';
+    } else {
+      passwordInput.type = 'password';
+      eyeIcon.textContent = 'visibility';
+    }
+  }
+
+  function handleEmailInput(val) {
+    const roleNameEl = document.getElementById('roleDetectedName');
+    const roleCodeEl = document.getElementById('roleTerminalCode');
+    const roleBadgePulse = document.getElementById('roleBadgePulse');
+    const notifBox = document.getElementById('roleNotification');
+
+    const lower = val.toLowerCase().trim();
+    if (lower.includes('admin')) {
+      updateRoleDisplay('Super Admin (Enterprise HQ)', 'HQ-CORE-001', '#971739', 'bg-primary-container text-on-primary-container');
+    } else if (lower.includes('kitchen') || lower.includes('lead') || lower.includes('chef')) {
+      updateRoleDisplay('Kitchen Production Manager', 'KITCHEN-PROD-2', '#855e00', 'bg-tertiary-fixed text-on-tertiary-fixed-variant');
+    } else if (lower.includes('rider') || lower.includes('fleet') || lower.includes('delivery')) {
+      updateRoleDisplay('Active Dispatch & Fleet Rider', 'FLEET-DISPATCH-9', '#3c6848', 'bg-secondary-container text-on-secondary-container');
+    } else if (lower.length > 5) {
+      updateRoleDisplay('Standard Atelier Team Member', 'STATION-GEN-07', '#426e4e', 'bg-surface-container text-on-surface');
+    } else {
+      updateRoleDisplay('Standard Fleet & Atelier SSO', 'AUTH-GATE-01', '#3c6848', 'bg-surface-container-low text-on-surface');
+    }
+  }
+
+  function updateRoleDisplay(title, code, pulseColor, bgClass) {
+    const roleNameEl = document.getElementById('roleDetectedName');
+    const roleCodeEl = document.getElementById('roleTerminalCode');
+    const roleBadgePulse = document.getElementById('roleBadgePulse');
+    if (roleNameEl) roleNameEl.textContent = title;
+    if (roleCodeEl) roleCodeEl.textContent = code;
+  }
+
+  function applyRolePreset(email, title, terminalCode, icon) {
+    const emailInput = document.getElementById('workEmail');
+    const passwordInput = document.getElementById('passwordField');
+    if (emailInput) {
+      emailInput.value = email;
+    }
+    if (passwordInput) {
+      passwordInput.value = '••••••••••••';
+    }
+    updateRoleDisplay(title, terminalCode);
+
+    // Subtle feedback pulse on the button
+    const btn = document.getElementById('submitButton');
+    if (btn) {
+      btn.classList.add('ring-4', 'ring-primary/20');
+      setTimeout(() => btn.classList.remove('ring-4', 'ring-primary/20'), 600);
+    }
+  }
+
+  function simulateSignIn() {
+    const btn = document.getElementById('submitButton');
+    const btnText = document.getElementById('buttonText');
+    const btnSpinner = document.getElementById('buttonSpinner');
+    const roleName = document.getElementById('roleDetectedName').textContent;
+
+    if (!btn || !btnText || !btnSpinner) return;
+
+    btn.disabled = true;
+    btnText.textContent = 'Resolving Node Credentials...';
+    btnSpinner.classList.remove('hidden');
+
+    setTimeout(() => {
+      btnText.textContent = 'Redirecting to ' + roleName + '...';
+      setTimeout(() => {
+        btnText.textContent = 'Sign In & Resolve Workspace →';
+        btnSpinner.classList.add('hidden');
+        btn.disabled = false;
+        if (roleName.toLowerCase().includes('fleet') || roleName.toLowerCase().includes('delivery') || roleName.toLowerCase().includes('rider')) {
+          window.location.href = '../../03_delivery_partner_app/01_rider_pickup_fragile_cake_inspection/code.html';
+        } else {
+          window.location.href = '../../02_web_admin_dashboard/08_web_admin_interactive_prototype_hub/code.html';
+        }
+      }, 800);
+    }, 900);
+  }
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_8px_rgba(42,30,23,0.03)] py-space-lg"><div class="max-w-7xl mx-auto px-gutter-mobile lg:px-margin flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg text-on-surface-variant font-label-sm text-label-sm uppercase"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[16px]">verified_user</span><span>PCI-DSS Tier-1 Compliant</span></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[16px]">shield_with_heart</span><span>Guaranteed Fresh Dispatch</span></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[16px]">encrypted</span><span>Encrypted Checkout Protocol</span></div></div><div class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Cake Planet International Pâtisserie Inc. All rights reserved.</div></div></footer></body></html>

@@ -1,0 +1,1377 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Cake Planet — Enterprise Operations Hub &amp; Prototype Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FDFBF7',
+            parchment: '#F6F0E6',
+            parchmentDeep: '#EFE7DA',
+            cocoa: '#2A1E17',
+            cocoaMuted: '#68594F',
+            raspberry: '#B8324F',
+            raspberryDark: '#93243B',
+            honeyGold: '#B5882D',
+            goldSoft: '#FBF4E6',
+            sageGreen: '#2E7D32',
+            sageSoft: '#E8F5E9',
+            borderWarm: '#E8DFD1'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-1 {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F6F0E6;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D8CEBE;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #B8324F;
+    }
+    /* Smooth transitions for collapsible sidebar */
+    .sidebar-transition {
+      transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .main-transition {
+      transition: margin-left 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .fade-label {
+      transition: opacity 200ms ease, max-width 250ms ease, transform 200ms ease;
+    }
+    .collapsed .fade-label {
+      opacity: 0;
+      max-width: 0px;
+      overflow: hidden;
+      transform: translateX(-8px);
+      pointer-events: none;
+      display: none;
+    }
+    .collapsed .badge-label {
+      display: none;
+    }
+    .collapsed .section-header-title {
+      display: none;
+    }
+    .collapsed .section-divider {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border-top: 1px solid #E8DFD1;
+      width: 100%;
+    }
+    .collapsed .brand-title-box {
+      display: none;
+    }
+    .collapsed .user-info-box {
+      display: none;
+    }
+    .collapsed #sidebar-toggle-btn {
+      display: none !important;
+    }
+    .nav-btn.active {
+      background-color: #B8324F !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(184, 50, 79, 0.28);
+    }
+    .nav-btn.active .icon-glyph {
+      color: #FFFFFF !important;
+    }
+    .nav-btn.active .badge-pill {
+      background-color: rgba(255, 255, 255, 0.25) !important;
+      color: #FFFFFF !important;
+    }
+  </style>
+</head>
+<body class="bg-crema text-cocoa font-sans antialiased selection:bg-raspberry selection:text-white min-h-screen" style="background-color: rgb(248, 245, 238);">
+<!-- PERSISTENT REUSABLE COLLAPSIBLE SIDEBAR (DEFAULT OPEN) -->
+<aside class="fixed bottom-0 left-0 bg-parchment border-r border-borderWarm flex flex-col justify-between z-40 sidebar-transition custom-scroll overflow-y-auto top-0 w-[260px]" id="app-sidebar" style="background-color: rgb(252, 250, 246);">
+<!-- Sidebar Header -->
+<div class="p-4 border-b border-borderWarm">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 overflow-hidden min-w-0 flex-1">
+<div class="w-10 h-10 rounded-xl bg-raspberry flex-shrink-0 flex items-center justify-center text-white shadow-sm cursor-pointer" onclick="toggleSidebar()" title="Click to collapse/expand">
+<svg class="w-6 h-6" fill="none" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+<!-- Stylized Elegant Letter C with Layered Cake Silhouette in Negative Space -->
+<path d="M22 6C13.163 6 6 13.163 6 22C6 30.837 13.163 38 22 38C27.5 38 31.8 35.2 34.2 31H28.5C26.8 33 24.5 34 22 34C15.373 34 10 28.627 10 22C10 15.373 15.373 10 22 10C24.5 10 26.8 11 28.5 13H34.2C31.8 8.8 27.5 6 22 6Z" fill="white"></path>
+<!-- Layered Cake tiers subtly nesting within the inner bowl -->
+<!-- Top tier / candle flame -->
+<path d="M21.5 13.5C21.5 12.5 22.5 11.5 22.5 11.5C22.5 11.5 23.5 12.5 23.5 13.5C23.5 14.2 23 14.8 22.5 14.8C22 14.8 21.5 14.2 21.5 13.5Z" fill="#ffdfba"></path>
+<!-- Top tier -->
+<rect fill="white" height="4.5" rx="1.5" width="8" x="18.5" y="15.5"></rect>
+<!-- Middle tier with scallop frosting curve -->
+<path d="M16 21.5C16 20.7 16.7 20 17.5 20H27.5C28.3 20 29 20.7 29 21.5V25C29 25.8 28.3 26.5 27.5 26.5H17.5C16.7 26.5 16 25.8 16 25V21.5Z" fill="white"></path>
+<!-- Bottom tier -->
+<path d="M14 28C14 27.2 14.7 26.5 15.5 26.5H29.5C30.3 26.5 31 27.2 31 28V31C31 31.6 30.6 32 30 32H15C14.4 32 14 31.6 14 31V28Z" fill="white"></path>
+<!-- Tier separator accent lines for elegance -->
+<line stroke="#b8324f" stroke-linecap="round" stroke-width="0.8" x1="17" x2="28" y1="23" y2="23"></line>
+<line stroke="#b8324f" stroke-linecap="round" stroke-width="0.8" x1="15" x2="30" y1="29.5" y2="29.5"></line>
+</svg>
+</div>
+<div class="brand-title-box min-w-0 flex-1 overflow-hidden transition-all duration-300">
+<h1 class="font-serif font-bold text-[15px] leading-tight text-cocoa whitespace-nowrap truncate">Cake Planet</h1>
+<p class="text-[10px] text-cocoaMuted font-medium uppercase tracking-wider whitespace-nowrap truncate">HQ Operations</p>
+</div>
+</div>
+<!-- Sidebar Collapse Toggle Button (Visible when sidebar is OPEN) -->
+<button class="w-8 h-8 rounded-lg hover:bg-borderWarm/60 shrink-0 flex items-center justify-center text-cocoaMuted hover:text-cocoa transition-colors" id="sidebar-toggle-btn" onclick="toggleSidebar()" title="Collapse sidebar (Cmd + B)">
+<span class="material-symbols-outlined text-[20px]" id="toggle-icon-glyph">menu_open</span>
+</button>
+</div>
+</div>
+<!-- Navigation List with Max-2-Word Action Labels & Micro Badges -->
+<div class="p-2 space-y-4 flex-1">
+<!-- SECTION 1: OPERATIONS -->
+<div>
+<div class="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold tracking-wider text-cocoaMuted uppercase section-header-title">
+<span>Operations</span>
+</div>
+<div class="section-divider"></div>
+<div class="space-y-1 mt-1">
+<!-- 01 Overview -->
+<button class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium leading-none text-cocoa hover:bg-parchmentDeep/60 transition-all text-left" id="nav-overview" onclick="switchScreen('overview')" title="Overview">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<span class="material-symbols-outlined text-[19px] icon-glyph text-cocoa flex-shrink-0">grid_view</span>
+<span class="fade-label whitespace-nowrap">Overview</span>
+</div>
+</button>
+<!-- 02 Dispatch Desk -->
+<button class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium leading-none text-cocoa hover:bg-parchmentDeep/60 transition-all text-left" id="nav-dispatch" onclick="switchScreen('dispatch')" title="Dispatch Desk (14 Pending)">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<span class="material-symbols-outlined text-[19px] icon-glyph text-cocoaMuted flex-shrink-0">local_shipping</span>
+<span class="fade-label whitespace-nowrap">Dispatch Desk</span>
+</div>
+<span class="badge-pill badge-label text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 border border-amber-300">14</span>
+</button>
+<!-- Kitchen Queue (Operational Anchor) -->
+
+</div>
+</div>
+<!-- SECTION 2: GLOBAL NETWORK -->
+<div>
+<div class="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold tracking-wider text-cocoaMuted uppercase section-header-title">
+<span>Global Network</span>
+</div>
+<div class="section-divider"></div>
+<div class="space-y-1 mt-1">
+<!-- 03 City Pricing -->
+<button class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium leading-none text-cocoa hover:bg-parchmentDeep/60 transition-all text-left active" id="nav-pricing" onclick="switchScreen('pricing')" title="City Pricing">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<span class="material-symbols-outlined text-[19px] icon-glyph text-cocoaMuted flex-shrink-0">currency_rupee</span>
+<span class="fade-label whitespace-nowrap">City Pricing</span>
+</div>
+</button>
+<!-- 04 Bakery Directory -->
+<button class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium leading-none text-cocoa hover:bg-parchmentDeep/60 transition-all text-left" id="nav-directory" onclick="switchScreen('directory')" title="Bakery Directory">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<span class="material-symbols-outlined text-[19px] icon-glyph text-cocoaMuted flex-shrink-0">storefront</span>
+<span class="fade-label whitespace-nowrap">Bakery Directory</span>
+</div>
+<span class="badge-pill badge-label text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-crema text-cocoaMuted border border-borderWarm">124</span>
+</button>
+</div>
+</div>
+<!-- SECTION 3: CRM & PATRONS -->
+<div>
+<div class="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold tracking-wider text-cocoaMuted uppercase section-header-title">
+<span>CRM &amp; Patrons</span>
+</div>
+<div class="section-divider"></div>
+<div class="space-y-1 mt-1">
+<!-- 05 Customer 360 -->
+<button class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium leading-none text-cocoa hover:bg-parchmentDeep/60 transition-all text-left" id="nav-customer" onclick="switchScreen('customer')" title="Customer 360°">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<span class="material-symbols-outlined text-[19px] icon-glyph text-cocoaMuted flex-shrink-0">person_search</span>
+<span class="fade-label whitespace-nowrap">Customer 360°</span>
+</div>
+</button>
+<!-- 06 Occasions -->
+<button class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium leading-none text-cocoa hover:bg-parchmentDeep/60 transition-all text-left" id="nav-occasions" onclick="switchScreen('occasions')" title="Occasions (6 Due)">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<span class="material-symbols-outlined text-[19px] icon-glyph text-cocoaMuted flex-shrink-0">calendar_month</span>
+<span class="fade-label whitespace-nowrap">Occasions</span>
+</div>
+<span class="badge-pill badge-label text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-800 border border-rose-300">6</span>
+</button>
+<!-- 07 Loyalty Desk -->
+<button class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium leading-none text-cocoa hover:bg-parchmentDeep/60 transition-all text-left" id="nav-loyalty" onclick="switchScreen('loyalty')" title="Loyalty Desk">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<span class="material-symbols-outlined text-[19px] icon-glyph text-cocoaMuted flex-shrink-0">loyalty</span>
+<span class="fade-label whitespace-nowrap">Loyalty Desk</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+<!-- User Profile & System Status Footer -->
+<div class="p-3 border-t border-borderWarm bg-parchment/60" style="background-color: rgba(246, 240, 230, 0.45);">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<div class="relative w-8 h-8 rounded-full bg-raspberry text-white font-bold text-xs flex items-center justify-center flex-shrink-0 shadow-sm cursor-pointer" title="Sarah Jenkins — Head of Operations">
+            SJ
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-parchment"></span>
+</div>
+<div class="user-info-box">
+<p class="text-xs font-semibold text-cocoa leading-none truncate">Sarah Jenkins</p>
+<p class="text-[10px] text-cocoaMuted leading-tight truncate">Head of Operations</p>
+</div>
+</div>
+<button class="w-7 h-7 rounded-lg hover:bg-borderWarm/70 flex items-center justify-center text-cocoaMuted hover:text-cocoa transition-colors" onclick="alert('Session secured. Active hub cold-chain nominal.')" title="Session Options / Logout">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- MAIN DYNAMIC CONTENT CONTAINER -->
+<main class="main-transition pb-12 min-h-screen ml-[260px]" id="app-main">
+<!-- MINIMAL SLEEK TOP HEADER -->
+<header class="bg-crema/95 backdrop-blur-md sticky z-30 px-6 py-2.5 border-b border-borderWarm flex items-center justify-between shadow-xs top-0" style="background-color: rgba(252, 250, 246, 0.95);">
+<div class="flex items-center gap-3">
+<!-- Dynamic Expand Toggle (Hidden when sidebar is OPEN, visible when COLLAPSED) -->
+<button class="w-8 h-8 rounded-lg border border-borderWarm bg-parchment hover:bg-parchmentDeep text-cocoa items-center justify-center transition-colors shadow-xs shrink-0 hidden" id="header-sidebar-toggle-btn" onclick="toggleSidebar()" title="Expand Sidebar (Cmd + B)">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<!-- Refined View Title / Breadcrumb -->
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold uppercase tracking-wider text-raspberry">
+            HQ Operations Command
+          </span>
+<span class="text-cocoaMuted/40 text-xs hidden sm:inline">•</span>
+</div>
+<!-- Global Multi-City Switcher (Compact Dropdown) -->
+<div class="relative">
+<button class="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border border-borderWarm bg-parchment/80 hover:bg-parchmentDeep text-cocoa transition-all shadow-xs" id="cityDropdownBtn">
+<span class="material-symbols-outlined text-[15px] text-amber-700">domain</span>
+<span>All Cities (8 Hubs)</span>
+<span class="material-symbols-outlined text-[15px] text-cocoaMuted">expand_more</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Subtle Cold-Chain Status Indicator -->
+<div class="hidden md:flex items-center gap-1.5 text-[11px] text-cocoaMuted font-medium pr-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Cold-Chain Nominal</span>
+</div>
+<!-- Clean Date/Time -->
+<div class="text-xs font-medium text-cocoaMuted px-2 py-1 rounded bg-parchment/60 border border-borderWarm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">event</span>
+<span>Nov 25, 17:42 IST</span>
+</div>
+<!-- Alert Notification Bell -->
+<button class="relative p-1.5 rounded-lg border border-borderWarm hover:bg-parchment text-cocoa transition-all" onclick="switchScreen('dispatch')" title="3 Operational Alerts Active">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span class="absolute -top-1 -right-1 px-1.5 py-0.2 bg-raspberry text-white font-bold text-[9px] rounded-full shadow-sm leading-none">3</span>
+</button>
+</div>
+</header>
+<!-- DYNAMIC ROUTED VIEWPORT -->
+<div class="p-8" id="routed-view">
+<!-- ========================================== -->
+<!-- VIEW 01: SUPER ADMIN OPERATIONS OVERVIEW & KPI HUB -->
+<!-- ========================================== -->
+<section class="screen-view hidden" id="view-overview">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-raspberry">
+<span>Atelier Core Control</span>
+<span>•</span>
+<span>Cluster Protocol ISO-22000</span>
+</div>
+<h1 class="font-serif font-bold text-3xl text-cocoa mt-1">Executive Operations Overview &amp; Multi-City Hubs</h1>
+<p class="text-sm text-cocoaMuted mt-1">Real-time orchestration across 1 Flagship Master Kitchen, 7 Outstation Hubs, and 28 Vetted Partner Ateliers.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-sm flex items-center gap-2 transition-all whitespace-nowrap shrink-0" onclick="alert('Exporting ISO Telemetry Dossier...')">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Operational Dossier</span>
+</button>
+</div>
+</div>
+<!-- Priority Alert Ribbon -->
+<div class="p-4 rounded-xl bg-amber-500/10 border border-amber-300/80 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-700 text-2xl mt-0.5">bolt</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200 text-amber-900">Urgent Artisan Review</span>
+<span class="text-xs text-amber-800 font-medium">Jaipur Grand Palace Cluster</span>
+</div>
+<p class="text-sm font-semibold text-cocoa mt-0.5">3 Bespoke Tiered Wedding Cakes pending master chef consultation &amp; quotation for Jaipur Hub (Delivery target: Nov 27)</p>
+<p class="text-xs text-cocoaMuted">Cold-transport carriage requires custom shock-absorbing timber base. Estimated value: ₹1,14,000.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded-lg border border-borderWarm bg-crema text-xs font-semibold text-cocoa hover:bg-parchment whitespace-nowrap shrink-0" onclick="alert('Sous Chef Assigned to Jaipur Order')">Assign Sous Chef</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-raspberry text-white text-xs font-semibold hover:bg-raspberryDark whitespace-nowrap shrink-0" onclick="switchScreen('occasions')">Review &amp; Approve Quotes →</button>
+</div>
+</div>
+<!-- 4 Executive KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+<!-- Card 1: Today's Orders -->
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold text-cocoaMuted">Today's Total Orders</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">trending_up</span> +18.4%
+              </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-serif font-bold text-3xl text-cocoa">284</span>
+<span class="text-xs text-cocoaMuted">Orders</span>
+</div>
+<p class="text-[11px] text-cocoaMuted mt-1">Peak velocity: 32 orders/hr. Target daily: 350.</p>
+<div class="mt-4 flex items-end gap-1 h-8 pt-2">
+<div class="w-full bg-rose-200 h-3 rounded-t"></div>
+<div class="w-full bg-rose-300 h-5 rounded-t"></div>
+<div class="w-full bg-rose-300 h-4 rounded-t"></div>
+<div class="w-full bg-rose-400 h-7 rounded-t"></div>
+<div class="w-full bg-raspberry h-8 rounded-t"></div>
+<div class="w-full bg-rose-300 h-6 rounded-t"></div>
+</div>
+</div>
+<!-- Card 2: Gross Merchandise Value -->
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold text-cocoaMuted">Gross Merchandise Value</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">trending_up</span> +22.1%
+              </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-serif font-bold text-3xl text-cocoa">₹3,42,800</span>
+</div>
+<p class="text-[11px] text-cocoaMuted mt-1">AOV: ₹1,207 • Highest Ticket: ₹18,500</p>
+<div class="mt-4">
+<div class="flex justify-between text-[11px] text-cocoaMuted mb-1">
+<span>Daily Target: ₹2,80,000</span>
+<span class="font-bold text-emerald-700">122.4% Achieved</span>
+</div>
+<div class="w-full h-2 rounded-full bg-parchment overflow-hidden">
+<div class="h-full bg-honeyGold rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+<!-- Card 3: Fulfillment Split -->
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold text-cocoaMuted">Fulfillment Split</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800">100% SLA Met</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-serif font-bold text-2xl text-cocoa">41.5%</span>
+<span class="text-[11px] block text-cocoaMuted">In-House (118)</span>
+</div>
+<div class="text-right">
+<span class="font-serif font-bold text-2xl text-cocoa">58.5%</span>
+<span class="text-[11px] block text-cocoaMuted">Outstation (166)</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-parchment overflow-hidden mt-3 flex">
+<div class="h-full bg-raspberry" style="width: 41.5%"></div>
+<div class="h-full bg-emerald-700" style="width: 58.5%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-cocoaMuted mt-2">
+<span>Bake-to-dispatch: 38 mins avg</span>
+<span>Blind acceptance: 4.2 mins</span>
+</div>
+</div>
+<!-- Card 4: Midnight Deliveries -->
+<div class="p-5 rounded-2xl bg-cocoa text-white border border-cocoaMuted shadow-xs">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold text-crema/80">Midnight Window Tonight</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/20 text-white">23:30 – 00:15</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-serif font-bold text-3xl text-honeyGold">46</span>
+<span class="text-xs text-crema/80">Deliveries</span>
+</div>
+<p class="text-[11px] text-crema/70 mt-1">28 Silent Doorbell • 18 Banquet Venues</p>
+<div class="mt-4 p-2 rounded-lg bg-white/10 flex items-center justify-between text-xs">
+<span class="flex items-center gap-1.5 text-crema">
+<span class="material-symbols-outlined text-[16px] text-emerald-400">ac_unit</span>
+                Cold-Chain Calibrated
+              </span>
+<span class="text-[11px] text-crema/80 font-mono">46/46 Dry-Gel Cloches</span>
+</div>
+</div>
+</div>
+<!-- 5-Stage Live Order Lifecycle Pipeline -->
+<div class="p-6 rounded-2xl bg-white border border-borderWarm mb-8 shadow-xs">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-serif font-bold text-lg text-cocoa flex items-center gap-2">
+<span class="material-symbols-outlined text-raspberry">view_timeline</span>
+                Live Order Lifecycle Pipeline
+              </h2>
+<p class="text-xs text-cocoaMuted">Click any node below to instantly isolate hub batches, packaging validation, or driver routes.</p>
+</div>
+<span class="text-xs font-semibold text-cocoaMuted">Total Pipeline: 284 Orders</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+<div class="p-3.5 rounded-xl border border-borderWarm bg-crema/70 hover:border-raspberry cursor-pointer transition-all" onclick="switchScreen('dispatch')">
+<div class="flex items-center justify-between text-[11px] font-bold uppercase text-cocoaMuted mb-1">
+<span>Stage 01</span>
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+</div>
+<p class="text-xs font-semibold text-cocoa">New Unassigned</p>
+<p class="text-xl font-serif font-bold text-cocoa mt-2">12 <span class="text-xs font-sans font-normal text-cocoaMuted">Orders</span></p>
+<p class="text-[10px] text-rose-700 font-medium mt-1">1 urgent outstation pending</p>
+</div>
+<div class="p-3.5 rounded-xl border border-borderWarm bg-crema/70 hover:border-raspberry cursor-pointer transition-all">
+<div class="flex items-center justify-between text-[11px] font-bold uppercase text-cocoaMuted mb-1">
+<span>Stage 02</span>
+<span class="material-symbols-outlined text-[14px] text-amber-700">oven_gen</span>
+</div>
+<p class="text-xs font-semibold text-cocoa">Baking &amp; Inscription</p>
+<p class="text-xl font-serif font-bold text-cocoa mt-2">48 <span class="text-xs font-sans font-normal text-cocoaMuted">Orders</span></p>
+<p class="text-[10px] text-cocoaMuted mt-1">36 In-house • 12 Partner ovens</p>
+</div>
+<div class="p-3.5 rounded-xl border border-borderWarm bg-crema/70 hover:border-raspberry cursor-pointer transition-all" onclick="switchScreen('dispatch')">
+<div class="flex items-center justify-between text-[11px] font-bold uppercase text-cocoaMuted mb-1">
+<span>Stage 03</span>
+<span class="material-symbols-outlined text-[14px] text-emerald-700">package_2</span>
+</div>
+<p class="text-xs font-semibold text-cocoa">Partner Dispatched &amp; Packed</p>
+<p class="text-xl font-serif font-bold text-cocoa mt-2">64 <span class="text-xs font-sans font-normal text-cocoaMuted">Orders</span></p>
+<p class="text-[10px] text-emerald-700 font-medium mt-1">Tamper wax seals verified</p>
+</div>
+<div class="p-3.5 rounded-xl border border-borderWarm bg-crema/70 hover:border-raspberry cursor-pointer transition-all">
+<div class="flex items-center justify-between text-[11px] font-bold uppercase text-cocoaMuted mb-1">
+<span>Stage 04</span>
+<span class="material-symbols-outlined text-[14px] text-rose-700">sports_motorsports</span>
+</div>
+<p class="text-xs font-semibold text-cocoa">Out with Chauffeur</p>
+<p class="text-xl font-serif font-bold text-cocoa mt-2">32 <span class="text-xs font-sans font-normal text-cocoaMuted">Orders</span></p>
+<p class="text-[10px] text-rose-700 font-medium mt-1">Live IoT cold-chain active</p>
+</div>
+<div class="p-3.5 rounded-xl border border-borderWarm bg-emerald-50/50 hover:border-emerald-600 cursor-pointer transition-all" onclick="switchScreen('loyalty')">
+<div class="flex items-center justify-between text-[11px] font-bold uppercase text-emerald-800 mb-1">
+<span>Stage 05</span>
+<span class="material-symbols-outlined text-[14px] text-emerald-700">verified</span>
+</div>
+<p class="text-xs font-semibold text-emerald-950">Delivered &amp; Celebrated</p>
+<p class="text-xl font-serif font-bold text-emerald-900 mt-2">128 <span class="text-xs font-sans font-normal text-emerald-700">Completed</span></p>
+<p class="text-[10px] text-emerald-700 font-medium mt-1">4.92★ customer satisfaction</p>
+</div>
+</div>
+</div>
+<!-- Two Column: City SLA Matrix & Operational Log -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 p-6 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-serif font-bold text-base text-cocoa flex items-center gap-2">
+<span class="material-symbols-outlined text-raspberry">store</span>
+                City Hub Operations &amp; Cold-SLA
+              </h3>
+<button class="text-xs text-raspberry font-semibold hover:underline" onclick="switchScreen('pricing')">View Pricing Matrix →</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="border-b border-borderWarm text-cocoaMuted uppercase text-[10px] tracking-wider">
+<th class="pb-2">City / Node</th>
+<th class="pb-2">Model</th>
+<th class="pb-2">Orders</th>
+<th class="pb-2">On-Time</th>
+<th class="pb-2">Cold Temp SLA</th>
+<th class="pb-2 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-borderWarm/60">
+<tr>
+<td class="py-2.5 font-semibold text-cocoa">Mumbai Metro <span class="block text-[10px] font-normal text-cocoaMuted">Bandra Master Kitchen</span></td>
+<td class="py-2.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-raspberry font-bold text-[10px]">Flagship HQ</span></td>
+<td class="py-2.5 font-bold">118</td>
+<td class="py-2.5 text-emerald-700 font-semibold">98.2%</td>
+<td class="py-2.5"><span class="inline-flex items-center gap-1 text-emerald-700 font-mono text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>99.8%</span></td>
+<td class="py-2.5 text-right"><button class="text-xs text-raspberry hover:underline" onclick="switchScreen('dispatch')">View</button></td>
+</tr>
+<tr>
+<td class="py-2.5 font-semibold text-cocoa">Bengaluru <span class="block text-[10px] font-normal text-cocoaMuted">Indiranagar &amp; Whitefield</span></td>
+<td class="py-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-medium text-[10px]">4 Partner Ateliers</span></td>
+<td class="py-2.5 font-bold">54</td>
+<td class="py-2.5 text-emerald-700 font-semibold">100.0%</td>
+<td class="py-2.5"><span class="inline-flex items-center gap-1 text-emerald-700 font-mono text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>100%</span></td>
+<td class="py-2.5 text-right"><button class="text-xs text-raspberry hover:underline" onclick="switchScreen('directory')">View</button></td>
+</tr>
+<tr>
+<td class="py-2.5 font-semibold text-cocoa">Delhi NCR <span class="block text-[10px] font-normal text-cocoaMuted">Chanakyapuri &amp; Gurgaon</span></td>
+<td class="py-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-medium text-[10px]">6 Partner Ateliers</span></td>
+<td class="py-2.5 font-bold">42</td>
+<td class="py-2.5 text-amber-700 font-semibold">96.4%</td>
+<td class="py-2.5"><span class="inline-flex items-center gap-1 text-emerald-700 font-mono text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>99.1%</span></td>
+<td class="py-2.5 text-right"><button class="text-xs text-raspberry hover:underline" onclick="switchScreen('dispatch')">View</button></td>
+</tr>
+<tr>
+<td class="py-2.5 font-semibold text-cocoa">Jaipur <span class="block text-[10px] font-normal text-cocoaMuted">Civil Lines Hub</span></td>
+<td class="py-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium text-[10px]">2 Partner Ateliers</span></td>
+<td class="py-2.5 font-bold">18</td>
+<td class="py-2.5 text-rose-700 font-semibold">92.0%</td>
+<td class="py-2.5"><span class="inline-flex items-center gap-1 text-amber-700 font-mono text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>95.2%</span></td>
+<td class="py-2.5 text-right"><button class="text-xs text-amber-800 font-bold hover:underline" onclick="switchScreen('occasions')">Alert!</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Live Activity Log -->
+<div class="p-6 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<h3 class="font-serif font-bold text-base text-cocoa flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-raspberry">stream</span>
+              Live Operational Stream
+            </h3>
+<div class="space-y-3">
+<div class="p-2.5 rounded-xl bg-crema border border-borderWarm/60 text-xs">
+<div class="flex items-center justify-between text-[10px] text-cocoaMuted">
+<span>17:41 IST • #CP-9048</span>
+<span class="text-emerald-700 font-bold">Accepted</span>
+</div>
+<p class="font-medium text-cocoa mt-0.5">1kg Alphonso Entremet assigned to <strong>Sweet Chariot, Bengaluru</strong>.</p>
+</div>
+<div class="p-2.5 rounded-xl bg-crema border border-borderWarm/60 text-xs">
+<div class="flex items-center justify-between text-[10px] text-cocoaMuted">
+<span>17:38 IST • #CP-9042</span>
+<span class="text-rose-700 font-bold">IoT Alert</span>
+</div>
+<p class="font-medium text-cocoa mt-0.5">Temperature confirmed at <strong>4.2°C</strong> for Midnight Bandra route pod.</p>
+</div>
+<div class="p-2.5 rounded-xl bg-crema border border-borderWarm/60 text-xs">
+<div class="flex items-center justify-between text-[10px] text-cocoaMuted">
+<span>17:31 IST • #CP-9039</span>
+<span class="text-emerald-700 font-bold">Verified</span>
+</div>
+<p class="font-medium text-cocoa mt-0.5">Gold chocolate plaque verified for <em>"Sarah's 25th Birthday Truffle"</em>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 02: THE BLIND PARTNER DISPATCH DESK -->
+<!-- ========================================== -->
+<section class="screen-view hidden" id="view-dispatch">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-raspberry">
+<span>Inter-City Routing Hub</span>
+<span>•</span>
+<span>Gateway Node 04</span>
+</div>
+<h1 class="font-serif font-bold text-3xl text-cocoa mt-1">Outstation Partner Dispatch Desk</h1>
+<p class="text-sm text-cocoaMuted mt-1">White-Label Blind Fulfillment Routing — Partner bakeries receive culinary work orders with customer pricing and platform margins strictly concealed.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 py-2 rounded-lg border border-borderWarm bg-white hover:bg-parchment text-xs font-semibold text-cocoa shadow-xs" onclick="alert('Partner quality audit running across 124 nodes...')">Partner Quality Audit</button>
+<button class="px-3.5 py-2 rounded-lg border border-borderWarm bg-white hover:bg-parchment text-xs font-semibold text-cocoa shadow-xs" onclick="alert('Exporting partner manifest CSV...')">Export Manifest (CSV)</button>
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs flex items-center gap-2 whitespace-nowrap shrink-0" onclick="alert('Batch WhatsApp Work Orders dispatched to 14 partner kitchens!')">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Batch WhatsApp Dispatch (14)</span>
+</button>
+</div>
+</div>
+<!-- Blind Protocol Security Callout -->
+<div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/80 mb-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-800 text-2xl">verified_user</span>
+<div>
+<p class="text-xs font-bold text-emerald-950 uppercase tracking-wide">Blind Protocol Enforced</p>
+<p class="text-xs text-emerald-800">WhatsApp dispatch chits &amp; thermal prints strip retail markups, recipient surcharges, and gross platform margins automatically.</p>
+</div>
+</div>
+<span class="text-[11px] font-mono text-emerald-900 bg-white/70 px-2.5 py-1 rounded-md border border-emerald-200">Zero Margin Leak Guarantee</span>
+</div>
+<!-- High-Density Orders Table -->
+<div class="bg-white rounded-2xl border border-borderWarm p-6 shadow-xs">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+<div class="flex items-center gap-2 overflow-x-auto pb-1">
+<button class="px-3 py-1.5 rounded-lg bg-raspberry text-white text-xs font-semibold shadow-xs whitespace-nowrap shrink-0">All Outstation (166)</button>
+<button class="px-3 py-1.5 rounded-lg bg-parchment text-cocoa hover:bg-parchmentDeep text-xs font-semibold">Pending Assignment (14)</button>
+<button class="px-3 py-1.5 rounded-lg bg-parchment text-cocoa hover:bg-parchmentDeep text-xs font-semibold">In Partner Oven (52)</button>
+<button class="px-3 py-1.5 rounded-lg bg-parchment text-cocoa hover:bg-parchmentDeep text-xs font-semibold">Out for Delivery (38)</button>
+<button class="px-3 py-1.5 rounded-lg bg-parchment text-cocoa hover:bg-parchmentDeep text-xs font-semibold">Completed (62)</button>
+</div>
+<div class="flex items-center gap-2">
+<input class="px-3 py-1.5 rounded-lg border border-borderWarm bg-crema text-xs text-cocoa w-64 focus:outline-none focus:ring-1 focus:ring-raspberry" placeholder="Search Order ID, city, cake recipe..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="border-b border-borderWarm text-cocoaMuted uppercase text-[10px] tracking-wider">
+<th class="pb-3">Order ID &amp; Window</th>
+<th class="pb-3">Destination &amp; Recipient</th>
+<th class="pb-3">Recipe &amp; Plaque Inscription</th>
+<th class="pb-3">Assigned Blind Partner</th>
+<th class="pb-3">Financial Split (Internal HQ)</th>
+<th class="pb-3 text-right">Dispatch Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-borderWarm/70">
+<!-- Order Row 1 -->
+<tr>
+<td class="py-4">
+<span class="font-bold text-cocoa text-sm">#CP-9042</span>
+<span class="block text-[10px] text-cocoaMuted">14 mins ago</span>
+<span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-900">Midnight (23:30–00:15)</span>
+<span class="block text-[10px] text-indigo-700 mt-0.5">Surprise: Doorbell Silenced</span>
+</td>
+<td class="py-4">
+<p class="font-semibold text-cocoa">Bengaluru — Indiranagar</p>
+<p class="text-xs text-cocoaMuted">Sarah Alvares (+91 98200 ••••)</p>
+<p class="text-[10px] text-cocoaMuted">Apt 402, Sea Pearl / Indiranagar</p>
+</td>
+<td class="py-4">
+<p class="font-semibold text-cocoa">1.0 kg Belgian Dark Chocolate Truffle</p>
+<span class="px-2 py-0.2 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">100% Eggless</span>
+<div class="p-2 rounded bg-amber-50/70 border border-amber-200 mt-1.5 max-w-xs">
+<span class="text-[10px] text-amber-900 font-mono block">"Happy 25th Birthday Sarah! ♡"</span>
+</div>
+</td>
+<td class="py-4">
+<p class="font-semibold text-cocoa">The French Loaf, Indiranagar</p>
+<p class="text-[11px] text-cocoaMuted">320 orders delivered • 99.4% on time</p>
+<span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Accepted (4m ago)</span>
+</td>
+<td class="py-4">
+<div class="space-y-0.5 text-[11px]">
+<div class="flex justify-between gap-4 text-cocoaMuted"><span>Customer Price:</span> <span class="font-semibold text-cocoa">₹1,199</span></div>
+<div class="flex justify-between gap-4 text-cocoaMuted"><span>Partner Payout:</span> <span class="font-semibold text-cocoa">₹650</span></div>
+<div class="flex justify-between gap-4 text-emerald-700 font-bold"><span>Net Margin:</span> <span>₹549 (45.8%)</span></div>
+</div>
+</td>
+<td class="py-4 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs" onclick="alert('WhatsApp Work Order Chit generated: Only specs and payout shown. Retail margin concealed.')">
+                      Generate WhatsApp Chit
+                    </button>
+<button class="block text-right mt-1.5 text-xs text-raspberry hover:underline ml-auto" onclick="alert('Cake Photo Verified &amp; Approved!')">Verify Photo &amp; Deliver</button>
+</td>
+</tr>
+<!-- Order Row 2 -->
+<tr>
+<td class="py-4">
+<span class="font-bold text-cocoa text-sm">#CP-9045</span>
+<span class="block text-[10px] text-cocoaMuted">4 mins ago</span>
+<span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-raspberry">60-Min Express</span>
+<span class="block text-[10px] text-rose-700 mt-0.5">SLA: 32 mins left</span>
+</td>
+<td class="py-4">
+<p class="font-semibold text-cocoa">Delhi NCR — Vasant Vihar</p>
+<p class="text-xs text-cocoaMuted">Kabir Malhotra (+91 99100 ••••)</p>
+<p class="text-[10px] text-cocoaMuted">B-4/18 Vasant Vihar Diplomatic Enclave</p>
+</td>
+<td class="py-4">
+<p class="font-semibold text-cocoa">Alphonso Mango &amp; White Chocolate Gateau</p>
+<span class="px-2 py-0.2 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Contains Free-Range Egg</span>
+<div class="p-2 rounded bg-amber-50/70 border border-amber-200 mt-1.5 max-w-xs">
+<span class="text-[10px] text-amber-900 font-mono block">"Congratulations on Partner, Kabir! Proud of you."</span>
+</div>
+</td>
+<td class="py-4">
+<span class="px-2 py-1 rounded bg-amber-100 text-amber-900 font-bold text-xs">Pending Partner Assignment</span>
+<p class="text-[10px] text-cocoaMuted mt-1">Suggested: L'Opéra Vasant Vihar</p>
+<button class="text-xs text-raspberry font-semibold hover:underline mt-1" onclick="alert('Order routed to L\'Opéra Vasant Vihar')">Route to L'Opéra →</button>
+</td>
+<td class="py-4">
+<div class="space-y-0.5 text-[11px]">
+<div class="flex justify-between gap-4 text-cocoaMuted"><span>Customer Price:</span> <span class="font-semibold text-cocoa">₹1,850</span></div>
+<div class="flex justify-between gap-4 text-cocoaMuted"><span>Partner Payout:</span> <span class="font-semibold text-cocoa">₹980</span></div>
+<div class="flex justify-between gap-4 text-emerald-700 font-bold"><span>Net Margin:</span> <span>₹870 (47.0%)</span></div>
+</div>
+</td>
+<td class="py-4 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs whitespace-nowrap shrink-0" onclick="alert('Auto-assigning nearest partner...')">
+                      Auto-Assign Partner
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 03: DYNAMIC CITY & PINCODE PRICING MATRIX -->
+<!-- ========================================== -->
+<section class="screen-view" id="view-pricing">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-raspberry">
+<span>Dynamic Multi-City Matrix</span>
+<span>•</span>
+<span>Catalog Surcharges</span>
+</div>
+<h1 class="font-serif font-bold text-3xl text-cocoa mt-1">City &amp; Pincode Pricing Matrix</h1>
+<p class="text-sm text-cocoaMuted mt-1">Configure base price multipliers, white-glove midnight surcharges, and partner payout governance per destination city.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 py-2 rounded-lg border border-borderWarm bg-white hover:bg-parchment text-xs font-semibold text-cocoa shadow-xs whitespace-nowrap shrink-0" onclick="alert('City rules exported.')">Export Pricing Matrix</button>
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" onclick="alert('Modal: Add New City Hub')"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Add New Partner City</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- City Rules Table (Left 2 cols) -->
+<div class="lg:col-span-2 bg-white rounded-2xl border border-borderWarm p-6 shadow-xs">
+<h3 class="font-serif font-bold text-lg text-cocoa mb-4">Active Operational Hub Rules</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="border-b border-borderWarm text-cocoaMuted uppercase text-[10px] tracking-wider">
+<th class="pb-3">City &amp; Tier</th>
+<th class="pb-3">Status</th>
+<th class="pb-3">Base Multiplier</th>
+<th class="pb-3">Standard Delivery</th>
+<th class="pb-3">Midnight Surcharge</th>
+<th class="pb-3">Pincodes</th>
+<th class="pb-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-borderWarm/60">
+<tr>
+<td class="py-3 font-semibold text-cocoa">Mumbai Metro <span class="block text-[10px] text-cocoaMuted">Home Flagship</span></td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Active</span></td>
+<td class="py-3 font-mono font-bold text-cocoa">1.00x <span class="text-[10px] text-cocoaMuted">(Standard)</span></td>
+<td class="py-3">₹99 <span class="text-[10px] text-cocoaMuted">(Free over ₹799)</span></td>
+<td class="py-3 font-semibold">₹199</td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-parchment font-mono text-[10px] font-semibold">68 Pincodes</span></td>
+<td class="py-3 text-right"><button class="text-raspberry font-semibold hover:underline">Edit</button></td>
+</tr>
+<tr class="bg-amber-50/30">
+<td class="py-3 font-semibold text-cocoa">Bengaluru <span class="block text-[10px] text-cocoaMuted">Outstation Tier-1</span></td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Active</span></td>
+<td class="py-3 font-mono font-bold text-raspberry">1.15x <span class="text-[10px] text-raspberry font-semibold">(+15%)</span></td>
+<td class="py-3">₹120 <span class="text-[10px] text-cocoaMuted">(Free over ₹999)</span></td>
+<td class="py-3 font-semibold">₹199</td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-parchment font-mono text-[10px] font-semibold">54 Pincodes</span></td>
+<td class="py-3 text-right"><button class="text-raspberry font-bold hover:underline">Editing</button></td>
+</tr>
+<tr>
+<td class="py-3 font-semibold text-cocoa">Delhi NCR <span class="block text-[10px] text-cocoaMuted">Outstation Tier-1</span></td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Active</span></td>
+<td class="py-3 font-mono font-bold text-raspberry">1.15x <span class="text-[10px] text-raspberry font-semibold">(+15%)</span></td>
+<td class="py-3">₹120 <span class="text-[10px] text-cocoaMuted">(Free over ₹999)</span></td>
+<td class="py-3 font-semibold">₹249 <span class="text-[10px] text-rose-700">(Winter)</span></td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-parchment font-mono text-[10px] font-semibold">72 Pincodes</span></td>
+<td class="py-3 text-right"><button class="text-raspberry font-semibold hover:underline">Edit</button></td>
+</tr>
+<tr>
+<td class="py-3 font-semibold text-cocoa">Jaipur Heritage <span class="block text-[10px] text-cocoaMuted">Tier-2 Relay</span></td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Active</span></td>
+<td class="py-3 font-mono font-bold text-raspberry">1.25x <span class="text-[10px] text-raspberry font-semibold">(+25%)</span></td>
+<td class="py-3">₹150 <span class="text-[10px] text-cocoaMuted">(Free over ₹1,299)</span></td>
+<td class="py-3 font-semibold">₹299</td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-parchment font-mono text-[10px] font-semibold">24 Pincodes</span></td>
+<td class="py-3 text-right"><button class="text-raspberry font-semibold hover:underline">Edit</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Edit Rules Drawer Card (Right col) -->
+<div class="bg-white rounded-2xl border border-borderWarm p-6 shadow-xs">
+<h3 class="font-serif font-bold text-lg text-cocoa mb-3">Quick Edit: Bengaluru Hub</h3>
+<p class="text-xs text-cocoaMuted mb-4">Adjust pricing coefficients and partner payout cap for Bengaluru Urban corridor.</p>
+<div class="space-y-4 text-xs">
+<div>
+<label class="block font-semibold text-cocoa mb-1">Base Price Multiplier</label>
+<div class="flex items-center gap-2">
+<input class="w-24 px-3 py-1.5 rounded-lg border border-borderWarm bg-crema font-mono font-bold" step="0.05" type="number" value="1.15">
+<span class="text-cocoaMuted">+15% over Mumbai Flagship</span>
+</div>
+<div class="p-2 rounded bg-parchment mt-1.5 text-[11px] text-cocoa">
+                  ₹899 Gateau Noir sells at <strong>₹1,034 in BLR</strong>
+</div>
+</div>
+<div>
+<label class="block font-semibold text-cocoa mb-1">Partner Payout Cap Governance</label>
+<div class="flex items-center gap-2">
+<span class="font-bold text-raspberry font-mono text-sm">55% Max</span>
+<span class="text-cocoaMuted">Guarantees 45% Net Retained Margin</span>
+</div>
+</div>
+<div>
+<label class="block font-semibold text-cocoa mb-1">Midnight Surprise Window (23:30–00:15)</label>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-parchment font-mono font-bold">₹199 Surcharge</span>
+<span class="text-emerald-700 font-semibold">Silent Doorbell ON</span>
+</div>
+</div>
+<div class="pt-3 border-t border-borderWarm flex items-center justify-between">
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" onclick="alert('Modal: Add New City Hub')"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Add New Partner City</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 04: PARTNER BAKERY DIRECTORY & ONBOARDING DESK -->
+<!-- ========================================== -->
+<section class="screen-view hidden" id="view-directory">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-raspberry">
+<span>Supplier Ecosystem</span>
+<span>•</span>
+<span>18 Domestic &amp; International Cities</span>
+</div>
+<h1 class="font-serif font-bold text-3xl text-cocoa mt-1">Partner Bakery Directory &amp; Onboarding Desk</h1>
+<p class="text-sm text-cocoaMuted mt-1">124 Vetted Artisanal Ateliers fulfilling white-label celebration gateaux with rigorous HACCP &amp; cold-chain compliance.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 py-2 rounded-lg border border-borderWarm bg-white hover:bg-parchment text-xs font-semibold text-cocoa shadow-xs" onclick="alert('Supplier compliance audit initiated.')">Audit Compliance</button>
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" onclick="alert('Modal: Onboard New Bakery Partner')"><span class="material-symbols-outlined text-[18px]">person_add</span><span>Onboard New Partner</span></button>
+</div>
+</div>
+<!-- Metric Summary -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+<div class="p-4 rounded-xl bg-white border border-borderWarm">
+<span class="text-xs text-cocoaMuted block">Active Partner Ateliers</span>
+<span class="font-serif font-bold text-2xl text-cocoa">124 Ateliers</span>
+<span class="text-[10px] text-emerald-700 block mt-0.5">100% Operational Today</span>
+</div>
+<div class="p-4 rounded-xl bg-white border border-borderWarm">
+<span class="text-xs text-cocoaMuted block">Average Quality Rating</span>
+<span class="font-serif font-bold text-2xl text-cocoa">4.85 ★</span>
+<span class="text-[10px] text-emerald-700 block mt-0.5">2,840 verified unboxings</span>
+</div>
+<div class="p-4 rounded-xl bg-white border border-borderWarm">
+<span class="text-xs text-cocoaMuted block">Average Handover Speed</span>
+<span class="font-serif font-bold text-2xl text-cocoa">42 Mins</span>
+<span class="text-[10px] text-cocoaMuted block mt-0.5">Ticket receipt to cloche seal</span>
+</div>
+<div class="p-4 rounded-xl bg-white border border-borderWarm">
+<span class="text-xs text-cocoaMuted block">Cold-Chain Calibration</span>
+<span class="font-serif font-bold text-2xl text-emerald-700">99.1%</span>
+<span class="text-[10px] text-emerald-700 block mt-0.5">IoT sensors calibrated</span>
+</div>
+</div>
+<!-- Partner Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Card 1: The French Loaf -->
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900">Tier-1 Gold Partner</span>
+<h3 class="font-serif font-bold text-lg text-cocoa mt-1">The French Loaf</h3>
+<p class="text-xs text-cocoaMuted">Indiranagar Hub, Bengaluru • 4.8★ (140 orders)</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">3 Orders Baking Now</span>
+</div>
+<div class="my-3 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-parchment text-[10px] font-medium text-cocoa">100% Eggless Certified</span>
+<span class="px-2 py-0.5 rounded bg-parchment text-[10px] font-medium text-cocoa">Valrhona Accredited</span>
+<span class="px-2 py-0.5 rounded bg-parchment text-[10px] font-medium text-cocoa">Midnight Reefer Van</span>
+</div>
+<div class="p-3 rounded-xl bg-parchment/60 text-xs text-cocoa space-y-1 mb-4">
+<p><strong>Head Chef:</strong> Rajesh Sharma (+91 98765 43210)</p>
+<p><strong>Settlement:</strong> 55% of retail fixed margin • Weekly NEFT</p>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-borderWarm">
+<button class="text-xs text-raspberry font-semibold hover:underline" onclick="alert('Opening Wholesale Menu &amp; Contract...')">View Contract &amp; Menu</button>
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" onclick="alert('Modal: Onboard New Bakery Partner')"><span class="material-symbols-outlined text-[18px]">person_add</span><span>Onboard New Partner</span></button>
+</div>
+</div>
+<!-- Card 2: L'Opéra Vasant Vihar -->
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-900">Tier-1 Platinum Partner</span>
+<h3 class="font-serif font-bold text-lg text-cocoa mt-1">L'Opéra Artisanal Bakehouse</h3>
+<p class="text-xs text-cocoaMuted">Vasant Vihar, Delhi NCR • 4.9★ (218 orders)</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">5 Orders in Production</span>
+</div>
+<div class="my-3 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-parchment text-[10px] font-medium text-cocoa">French Viennoiserie</span>
+<span class="px-2 py-0.5 rounded bg-parchment text-[10px] font-medium text-cocoa">24k Gold Lettering</span>
+<span class="px-2 py-0.5 rounded bg-parchment text-[10px] font-medium text-cocoa">Net-14 Corporate Settlement</span>
+</div>
+<div class="p-3 rounded-xl bg-parchment/60 text-xs text-cocoa space-y-1 mb-4">
+<p><strong>Master Chef:</strong> Antoine Mercier (+91 98110 55432)</p>
+<p><strong>Settlement:</strong> 52% of retail wholesale terms • Net-14 invoicing</p>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-borderWarm">
+<button class="text-xs text-raspberry font-semibold hover:underline" onclick="alert('Opening L\'Opéra contract...')">View Contract &amp; Menu</button>
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" onclick="alert('Modal: Onboard New Bakery Partner')"><span class="material-symbols-outlined text-[18px]">person_add</span><span>Onboard New Partner</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 05: CUSTOMER 360° DIRECTORY & PROFILE VIEW -->
+<!-- ========================================== -->
+<section class="screen-view hidden" id="view-customer">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-raspberry">
+<span>Client Experience</span>
+<span>•</span>
+<span>Patron Insights HQ</span>
+</div>
+<h1 class="font-serif font-bold text-3xl text-cocoa mt-1">Customer Directory &amp; 360° Profile</h1>
+<p class="text-sm text-cocoaMuted mt-1">3,480 active patrons across 8 metropolitan luxury gifting corridors.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 py-2 rounded-lg border border-borderWarm bg-white hover:bg-parchment text-xs font-semibold text-cocoa shadow-xs" onclick="alert('Customer list exported.')">Export CRM</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Table (2 cols) -->
+<div class="lg:col-span-2 bg-white rounded-2xl border border-borderWarm p-6 shadow-xs">
+<div class="flex items-center justify-between gap-2 mb-4">
+<input class="px-3.5 py-1.5 rounded-lg border border-borderWarm bg-crema text-xs text-cocoa w-72" placeholder="Search by customer name, email, phone..." type="text">
+<div class="flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded bg-raspberry text-white text-xs font-semibold">VIP Patrons (412)</span>
+<span class="px-2.5 py-1 rounded bg-parchment text-cocoa text-xs font-semibold">Corporate</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="border-b border-borderWarm text-cocoaMuted uppercase text-[10px] tracking-wider">
+<th class="pb-3">Customer &amp; City</th>
+<th class="pb-3">Tier Badge</th>
+<th class="pb-3">Frequency &amp; LTV</th>
+<th class="pb-3">Last Order</th>
+<th class="pb-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-borderWarm/60">
+<tr class="bg-amber-50/40">
+<td class="py-3 font-semibold text-cocoa">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-rose-200 text-rose-900 font-bold flex items-center justify-center text-xs">AS</div>
+<div>
+<span>Ananya Sen</span>
+<span class="block text-[10px] text-cocoaMuted">Bengaluru • #CP-CUST-8492</span>
+</div>
+</div>
+</td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">Gold VIP 👑</span></td>
+<td class="py-3"><strong>₹18,400</strong> <span class="block text-[10px] text-cocoaMuted">14 Orders (AOV ₹1,314)</span></td>
+<td class="py-3">Belgian Truffle to Mumbai <span class="block text-[10px] text-cocoaMuted">Nov 18, 2026</span></td>
+<td class="py-3 text-right"><span class="text-raspberry font-bold">Selected</span></td>
+</tr>
+<tr>
+<td class="py-3 font-semibold text-cocoa">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-purple-200 text-purple-900 font-bold flex items-center justify-center text-xs">VS</div>
+<div>
+<span>Vikramaditya Singhania</span>
+<span class="block text-[10px] text-cocoaMuted">Mumbai • #CP-CUST-7210</span>
+</div>
+</div>
+</td>
+<td class="py-3"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px]">Platinum Corp 🏢</span></td>
+<td class="py-3"><strong>₹48,200</strong> <span class="block text-[10px] text-cocoaMuted">28 Orders (AOV ₹1,721)</span></td>
+<td class="py-3">12 Corporate Hampers to BKC <span class="block text-[10px] text-cocoaMuted">Nov 22, 2026</span></td>
+<td class="py-3 text-right"><button class="text-raspberry font-semibold hover:underline">View</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Slide-Over 360 Dossier -->
+<div class="bg-white rounded-2xl border border-borderWarm p-6 shadow-xs">
+<div class="flex items-center justify-between pb-3 border-b border-borderWarm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-rose-200 text-rose-900 font-bold text-sm flex items-center justify-center">AS</div>
+<div>
+<h3 class="font-serif font-bold text-base text-cocoa">Ananya Sen</h3>
+<p class="text-[11px] text-cocoaMuted">Bengaluru Resident • Patrone since Oct 2024</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">Gold VIP</span>
+</div>
+<div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 mt-4 text-xs">
+<span class="font-bold text-amber-900 block">1,240 Sweet Coins</span>
+<span class="text-[11px] text-amber-800">₹1,240 Redeemable credit on file</span>
+</div>
+<!-- Gifting Corridor Breakdown -->
+<div class="mt-4">
+<span class="text-xs font-bold text-cocoa block mb-2">Personal Gifting Corridors</span>
+<div class="space-y-1.5 text-xs text-cocoaMuted">
+<div class="flex justify-between p-2 rounded bg-parchment">
+<span>Home: Bengaluru</span>
+<span class="font-bold text-cocoa">4 Orders</span>
+</div>
+<div class="flex justify-between p-2 rounded bg-parchment">
+<span>Parents: Mumbai (Bandra)</span>
+<span class="font-bold text-cocoa">7 Orders</span>
+</div>
+<div class="flex justify-between p-2 rounded bg-parchment">
+<span>Sister: Jaipur (C-Scheme)</span>
+<span class="font-bold text-cocoa">3 Orders</span>
+</div>
+</div>
+</div>
+<!-- Taste DNA -->
+<div class="mt-4 pt-3 border-t border-borderWarm text-xs space-y-1">
+<p><strong>Confectionery DNA:</strong> Belgian Dark Truffle (8x ordered)</p>
+<p><strong>Dietary Mandate:</strong> Strict 100% Eggless</p>
+<p><strong>Delivery Slot:</strong> Midnight Surprise (11:45 PM, Silenced Bell)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 06: CELEBRATION OCCASION CALENDAR & AUTO-REMINDERS -->
+<!-- ========================================== -->
+<section class="screen-view hidden" id="view-occasions">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-raspberry">
+<span>Proactive Lifecycle Automation</span>
+<span>•</span>
+<span>Repeat Gifting Engine</span>
+</div>
+<h1 class="font-serif font-bold text-3xl text-cocoa mt-1">Celebration Occasion Engine &amp; Reminders</h1>
+<p class="text-sm text-cocoaMuted mt-1">Proactive AI-assisted relationship intelligence driving automated gifting touchpoints and recurring family milestones.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 py-2 rounded-lg border border-borderWarm bg-white hover:bg-parchment text-xs font-semibold text-cocoa shadow-xs whitespace-nowrap shrink-0" onclick="alert('Modal: Schedule New Celebration Occasion')">+ New Occasion</button>
+<button class="px-4 py-2 rounded-lg bg-raspberry hover:bg-raspberryDark text-white text-xs font-semibold shadow-xs flex items-center gap-2 whitespace-nowrap shrink-0" onclick="alert('Running batch automated reminder dispatch...')">
+<span class="material-symbols-outlined text-[16px]">campaign</span>
+<span>Run Batch Reminders (14)</span>
+</button>
+</div>
+</div>
+<!-- 3 Header Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<span class="text-xs text-cocoaMuted block">Saved Celebration Pipeline</span>
+<span class="font-serif font-bold text-3xl text-cocoa">342 Occasions</span>
+<p class="text-[11px] text-cocoaMuted mt-1">210 Birthdays • 98 Anniversaries • 34 Corporate</p>
+</div>
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<span class="text-xs text-cocoaMuted block">Automated WhatsApp Reminders Dispatched</span>
+<span class="font-serif font-bold text-3xl text-cocoa">88 Automated</span>
+<p class="text-[11px] text-emerald-700 font-medium mt-1">99.2% Handset Delivery • 0 Spam reports</p>
+</div>
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs">
+<span class="text-xs text-cocoaMuted block">Prompted Repeat GMV</span>
+<span class="font-serif font-bold text-3xl text-emerald-700">₹1,12,000</span>
+<p class="text-[11px] text-emerald-700 font-medium mt-1">42.5% Conversion Rate on WhatsApp nudges</p>
+</div>
+</div>
+<!-- Upcoming Occasions Feed -->
+<div class="space-y-4">
+<!-- Occasion 1: Aarav Mehta -->
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-rose-100 text-raspberry flex items-center justify-center font-bold text-base flex-shrink-0">
+                29
+                <span class="text-[9px] block">NOV</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900">Big 30th Milestone</span>
+<span class="text-xs text-cocoaMuted">Due in 4 Days (Nov 29)</span>
+</div>
+<h3 class="font-serif font-bold text-lg text-cocoa mt-0.5">Aarav Mehta's 30th Birthday</h3>
+<p class="text-xs text-cocoaMuted">Husband of Priya Mehta (VIP Gold Member • Mumbai, Bandra West)</p>
+<p class="text-xs text-cocoa mt-2"><strong>Suggested Cake:</strong> 1.0 kg Belgian Dark Truffle (His 5-star favorite from last year)</p>
+<div class="p-2 rounded bg-parchment/60 mt-2 text-[11px] text-cocoaMuted font-mono">
+                  WhatsApp trigger scheduled in 24h with code <strong>AARAV30</strong> (10% VIP appreciation discount)
+                </div>
+</div>
+</div>
+<div class="flex md:flex-col items-end gap-2 shrink-0">
+<span class="font-bold text-cocoa text-sm">Suggested: ₹1,850</span>
+<button class="px-3.5 py-1.5 rounded-lg border border-borderWarm bg-crema text-xs font-semibold text-cocoa hover:bg-parchment" onclick="alert('Early Quote drafted for Priya Mehta')">Send Early Quote</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800" onclick="alert('WhatsApp reminder fired to Priya Mehta with promo code AARAV30')">Trigger WhatsApp Now</button>
+</div>
+</div>
+<!-- Occasion 2: Deepak & Sunita -->
+<div class="p-5 rounded-2xl bg-white border border-borderWarm shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-900 flex items-center justify-center font-bold text-base flex-shrink-0">
+                01
+                <span class="text-[9px] block">DEC</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-900">Silver Jubilee 25 Years 💍</span>
+<span class="text-xs text-cocoaMuted">Due in 6 Days</span>
+</div>
+<h3 class="font-serif font-bold text-lg text-cocoa mt-0.5">Deepak &amp; Sunita's 25th Silver Wedding Anniversary</h3>
+<p class="text-xs text-cocoaMuted">Ordered by daughter Radhika Singhal (Delhi NCR sending to Jaipur Parents)</p>
+<p class="text-xs text-cocoa mt-2"><strong>Tier Requirement:</strong> 2-Tier Bespoke Silver Floral Tier (Requires Sous Chef quote approval)</p>
+</div>
+</div>
+<div class="flex md:flex-col items-end gap-2 shrink-0">
+<span class="font-bold text-cocoa text-sm">Sous Chef Quote: ₹6,500</span>
+<button class="px-3.5 py-1.5 rounded-lg bg-raspberry text-white text-xs font-semibold hover:bg-raspberryDark whitespace-nowrap shrink-0" onclick="alert('Opening Designer Cake Drafter...')">Open Designer Drafter</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 07: LOYALTY REWARDS & CUSTOMER FEEDBACK DESK -->
+<!-- ========================================== -->
+<section class="screen-view hidden" id="view-loyalty">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-raspberry">
+<span>Trust &amp; Retention Engine</span>
+<span>•</span>
+<span>Q4 Hub Performance</span>
+</div>
+<h1 class="font-serif font-bold text-3xl text-cocoa mt-1">Loyalty Rewards &amp; Quality Resolution Desk</h1>
+<p class="text-sm text-cocoaMuted mt-1">Orchestrating patron lifetime value, Sweet Club tiers, and real-time culinary satisfaction across all 8 multi-city hubs.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="p-2.5 rounded-xl bg-white border border-borderWarm flex items-center gap-4 text-xs">
+<div>
+<span class="text-[10px] text-cocoaMuted block">Atelier CSAT</span>
+<span class="font-serif font-bold text-base text-cocoa">4.92 / 5.0 ★</span>
+</div>
+<div class="h-6 w-px bg-borderWarm"></div>
+<div>
+<span class="text-[10px] text-cocoaMuted block">Flawless Delivery</span>
+<span class="font-bold text-base text-emerald-700">99.4%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: The Sweet Club Loyalty Tiers -->
+<div class="bg-white rounded-2xl border border-borderWarm p-6 shadow-xs">
+<h3 class="font-serif font-bold text-lg text-cocoa mb-3">The Sweet Club Ecosystem</h3>
+<p class="text-xs text-cocoaMuted mb-4">3,442 Total Registered Patrons</p>
+<div class="space-y-3">
+<div class="p-3 rounded-xl bg-parchment/60 border border-borderWarm text-xs">
+<div class="flex justify-between font-bold text-cocoa">
+<span>Bronze Pâtisserie (1–2 Orders)</span>
+<span>2,140 Patrons</span>
+</div>
+<p class="text-[11px] text-cocoaMuted mt-1">Welcome 100 Sweet Coins, standard temperature logistics.</p>
+</div>
+<div class="p-3 rounded-xl bg-parchment/60 border border-borderWarm text-xs">
+<div class="flex justify-between font-bold text-cocoa">
+<span>Silver Confectioner (3–5 Orders)</span>
+<span>890 Patrons</span>
+</div>
+<p class="text-[11px] text-cocoaMuted mt-1">5% Coins Cashback, complimentary chocolate plaque inscription.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-amber-500/15 border border-amber-300 text-xs">
+<div class="flex justify-between font-bold text-amber-950">
+<span>Gold VIP Atelier Ambassador (6+)</span>
+<span>412 Patrons</span>
+</div>
+<p class="text-[11px] text-amber-900 mt-1">10% Coins Cashback, free midnight delivery, dedicated concierge.</p>
+<span class="inline-block mt-2 px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-bold text-[10px]">Generates 48.6% of Monthly GMV</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-borderWarm">
+<span class="text-xs font-semibold text-cocoa block mb-2">Sweet Coins Velocity (Nov 2026)</span>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-cocoaMuted">Coins Issued: 1,48,200</span>
+<span class="text-cocoaMuted">Redeemed: 92,400 (62.3%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-parchment overflow-hidden">
+<div class="h-full bg-raspberry rounded-full" style="width: 62.3%"></div>
+</div>
+</div>
+</div>
+<!-- Right Column: Live Quality Feedback & Rapid Resolution Desk (2 cols) -->
+<div class="lg:col-span-2 bg-white rounded-2xl border border-borderWarm p-6 shadow-xs">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-serif font-bold text-lg text-cocoa flex items-center gap-2">
+<span class="material-symbols-outlined text-rose-700">support_agent</span>
+                Live Delivery Feedback &amp; Resolution Desk
+              </h3>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-raspberry text-white text-xs font-semibold">Flagged / Needs Attention (1)</span>
+<span class="px-2.5 py-1 rounded bg-parchment text-cocoa text-xs font-semibold">5-Star (128)</span>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Flagged Quality Breach Card with 1-Click Resolution -->
+<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-bold text-[10px]">Escalation Active • Delhi NCR</span>
+<h4 class="font-bold text-sm text-cocoa mt-1">Kabir Malhotra — Order #CP-9014</h4>
+<p class="text-[11px] text-cocoaMuted">Vasant Vihar • 2.0★ Quality Breach</p>
+</div>
+<span class="text-rose-800 font-mono font-bold text-xs">SLA: 18 mins remaining</span>
+</div>
+<div class="p-3 rounded-lg bg-white border border-rose-100 my-2 text-xs italic text-cocoa">
+                  "Cake tasted heavenly, but there was slight damage on the frosting corner during bike delivery in Delhi. Plaque was slightly crooked. Not acceptable for an ₹1,800 luxury cake."
+                </div>
+<div class="p-2.5 rounded bg-amber-50 border border-amber-200 text-[11px] text-amber-900 mb-3">
+<strong>Root Cause Telemetry:</strong> Bike transit over Outer Ring Rd segment • Cold maintained (5.1°C), but G-Force Shock: 2.8G registered in sensor box. Partner: Connaught Bakehouse.
+                </div>
+<!-- One-Click Pre-Approved Resolutions -->
+<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-rose-200">
+<span class="text-[11px] font-bold text-rose-900 mr-2">Rapid 1-Click Resolutions:</span>
+<button class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px]" onclick="alert('50% Refund (₹900) processed to Kabir Malhotra wallet.')">
+                    Issue Instant 50% Refund (₹900)
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-crema border border-borderWarm text-cocoa hover:bg-parchment font-semibold text-[11px]" onclick="alert('Apology Hamper + 500 Sweet Coins sent to Kabir Malhotra.')">
+                    Send Apology Box + 500 Coins
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-crema border border-borderWarm text-rose-800 hover:bg-rose-100 font-semibold text-[11px]" onclick="alert('Deducting ₹450 transit penalty from partner bakery payout.')">
+                    Apply Partner Transit Penalty
+                  </button>
+</div>
+</div>
+<!-- Positive 5-Star Card -->
+<div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 text-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px]">5.0★ Flawless Midnight Celebration</span>
+<h4 class="font-bold text-sm text-cocoa mt-1">Neha K. — Order #CP-9038</h4>
+<p class="text-[11px] text-cocoaMuted">Bengaluru (Indiranagar Hub) • Delivered 11:55 PM</p>
+</div>
+<span class="text-emerald-700 font-bold">Verified Gifter</span>
+</div>
+<p class="text-xs text-cocoa mt-2">"The midnight surprise in Bengaluru was delivered right at 11:55 PM! Cake was moist, perfectly cold, and the gold lettering was gorgeous. My sister was in tears of joy. 10/10!"</p>
+<div class="flex items-center gap-3 mt-3 text-[11px] text-cocoaMuted">
+<span>Chauffeur: Anil S. (Van #B-04)</span>
+<span>•</span>
+<span>Partner: The French Loaf</span>
+<span>•</span>
+<span>4.2°C Maintained</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- JAVASCRIPT PROTOTYPE ORCHESTRATION -->
+<script>
+    // State management
+    let isCollapsed = false;
+    let currentScreen = 'overview';
+
+    const screens = {
+      overview: { id: 'view-overview', tab: 'tab-overview', nav: 'nav-overview', title: 'Executive Operations Overview' },
+      dispatch: { id: 'view-dispatch', tab: 'tab-dispatch', nav: 'nav-dispatch', title: 'Outstation Dispatch Desk' },
+      pricing: { id: 'view-pricing', tab: 'tab-pricing', nav: 'nav-pricing', title: 'City & Pincode Pricing' },
+      directory: { id: 'view-directory', tab: 'tab-directory', nav: 'nav-directory', title: 'Partner Bakery Directory' },
+      customer: { id: 'view-customer', tab: 'tab-customer', nav: 'nav-customer', title: 'Customer 360° Directory' },
+      occasions: { id: 'view-occasions', tab: 'tab-occasions', nav: 'nav-occasions', title: 'Celebration Occasions & Reminders' },
+      loyalty: { id: 'view-loyalty', tab: 'tab-loyalty', nav: 'nav-loyalty', title: 'Loyalty Rewards & Quality Resolution' }
+    };
+
+    function switchScreen(screenKey) {
+      if (!screens[screenKey]) return;
+      currentScreen = screenKey;
+
+      // Hide all screens
+      document.querySelectorAll('.screen-view').forEach(view => {
+        view.classList.add('hidden');
+      });
+
+      // Show selected screen
+      const activeView = document.getElementById(screens[screenKey].id);
+      if (activeView) activeView.classList.remove('hidden');
+
+      // Update sidebar nav active classes
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+        const icon = btn.querySelector('.icon-glyph');
+        if (icon) icon.classList.remove('text-white');
+      });
+
+      const activeNavBtn = document.getElementById(screens[screenKey].nav);
+      if (activeNavBtn) {
+        activeNavBtn.classList.add('active');
+      }
+
+      // Scroll top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      const main = document.getElementById('app-main');
+      const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+      const headerToggleBtn = document.getElementById('header-sidebar-toggle-btn');
+
+      isCollapsed = !isCollapsed;
+
+      if (isCollapsed) {
+        // COLLAPSED STATE
+        sidebar.classList.add('w-[72px]', 'collapsed');
+        sidebar.classList.remove('w-[260px]');
+        main.classList.add('ml-[72px]');
+        main.classList.remove('ml-[260px]');
+
+        // Sidebar toggle button becomes hidden
+        if (sidebarToggleBtn) {
+          sidebarToggleBtn.classList.add('hidden');
+        }
+        // Top header expand toggle button becomes visible
+        if (headerToggleBtn) {
+          headerToggleBtn.classList.remove('hidden');
+          headerToggleBtn.classList.add('flex');
+        }
+      } else {
+        // EXPANDED STATE
+        sidebar.classList.remove('w-[72px]', 'collapsed');
+        sidebar.classList.add('w-[260px]');
+        main.classList.remove('ml-[72px]');
+        main.classList.add('ml-[260px]');
+
+        // Sidebar toggle button becomes visible
+        if (sidebarToggleBtn) {
+          sidebarToggleBtn.classList.remove('hidden');
+          sidebarToggleBtn.classList.add('flex');
+        }
+        // Top header expand toggle button becomes hidden
+        if (headerToggleBtn) {
+          headerToggleBtn.classList.add('hidden');
+          headerToggleBtn.classList.remove('flex');
+        }
+      }
+    }
+
+    // Keyboard shortcut (Cmd/Ctrl + B or '[' )
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        toggleSidebar();
+      } else if (e.key === '[' && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+        e.preventDefault();
+        toggleSidebar();
+      }
+    });
+  </script>
+
+
+
+
+</body></html>

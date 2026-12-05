@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Planet — Unified Interactive Client Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf9f1;
+      --card-bg: #ffffff;
+      --primary: #971739;
+      --primary-hover: #b8324f;
+      --primary-light: #ffd9dc;
+      --dark-cocoa: #1c1c17;
+      --text-muted: #584143;
+      --border: #dfbfc1;
+      --green: #3c6848;
+      --green-light: #bdeec6;
+      --gold: #855e00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #24140E;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* TOP PRESENTATION CONTROLLER BAR */
+    .presenter-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: #1c1c17;
+      border-bottom: 1px solid rgba(223, 191, 193, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 10000;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffd9dc;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      background: rgba(151, 23, 57, 0.5);
+      color: #ffdbdd;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(151, 23, 57, 0.8);
+    }
+
+    /* FLOW NAV BUTTONS */
+    .flow-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .flow-btn {
+      background: transparent;
+      border: none;
+      color: #ece8e0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .flow-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .flow-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(151, 23, 57, 0.4);
+    }
+
+    /* VIEWPORT SWITCHER */
+    .viewport-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .viewport-btn-group {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .vp-btn {
+      background: transparent;
+      border: none;
+      color: #ece8e0;
+      width: 34px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .vp-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .vp-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffd9dc;
+    }
+
+    .btn-exit {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ece8e0;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-exit:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* SECONDARY STEPPER BAR FOR ACTIVE FLOW */
+    .stepper-bar {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: #24140E;
+      border-bottom: 1px solid rgba(223, 191, 193, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 20px;
+      z-index: 9999;
+      overflow-x: auto;
+    }
+
+    .step-pill {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e6e2da;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .step-pill:hover {
+      border-color: var(--border);
+      color: #fff;
+    }
+
+    .step-pill.active {
+      background: #ffd9dc;
+      color: #971739;
+      border-color: #ffd9dc;
+      font-weight: 700;
+    }
+
+    /* PROTOTYPE VIEWPORT STAGE */
+    .stage-container {
+      margin-top: 108px;
+      min-height: calc(100vh - 108px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 40px;
+      background: #1a0f0a;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .frame-wrapper {
+      background: #ffffff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(223, 191, 193, 0.3);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s;
+      position: relative;
+    }
+
+    .frame-wrapper.desktop {
+      width: 1440px;
+      max-width: 100%;
+      height: 900px;
+    }
+
+    .frame-wrapper.tablet {
+      width: 834px;
+      max-width: 100%;
+      height: 850px;
+      border-radius: 24px;
+      border: 8px solid #2C1810;
+    }
+
+    .frame-wrapper.mobile {
+      width: 390px;
+      max-width: 100%;
+      height: 844px;
+      border-radius: 36px;
+      border: 10px solid #2C1810;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #fdf9f1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP PRESENTATION CONTROLLER BAR -->
+<div class="presenter-bar">
+  <div class="brand-group">
+    <span class="brand-title">🎂 Cake Planet</span>
+    <span class="brand-badge">Client Prototype</span>
+  </div>
+
+  <!-- FLOW PICKER -->
+  <div class="flow-nav">
+    <button class="flow-btn active" onclick="switchFlow('storefront')">
+      <span>🛍️ Customer Storefront</span>
+    </button>
+    <button class="flow-btn" onclick="switchFlow('auth')">
+      <span>🔐 Authentication & Portals</span>
+    </button>
+    <button class="flow-btn" onclick="switchFlow('admin')">
+      <span>📊 Admin Operations & CRM</span>
+    </button>
+    <button class="flow-btn" onclick="switchFlow('rider')">
+      <span>🛵 Delivery Partner Fleet</span>
+    </button>
+  </div>
+
+  <!-- VIEWPORT CONTROLS -->
+  <div class="viewport-controls">
+    <div class="viewport-btn-group">
+      <button class="vp-btn active" onclick="setViewport('desktop')" title="Desktop (1440px)">
+        <span class="material-symbols-outlined" style="font-size: 20px;">desktop_windows</span>
+      </button>
+      <button class="vp-btn" onclick="setViewport('tablet')" title="Tablet (834px)">
+        <span class="material-symbols-outlined" style="font-size: 20px;">tablet_mac</span>
+      </button>
+      <button class="vp-btn" onclick="setViewport('mobile')" title="Mobile (390px)">
+        <span class="material-symbols-outlined" style="font-size: 20px;">smartphone</span>
+      </button>
+    </div>
+
+    <a class="btn-exit" href="index.html" title="Back to All Screens Catalog">
+      <span class="material-symbols-outlined" style="font-size: 16px;">grid_view</span>
+      <span>Catalog</span>
+    </a>
+  </div>
+</div>
+
+<!-- SECONDARY STEPPER BAR FOR CURRENT FLOW -->
+<div class="stepper-bar" id="stepperBar">
+  <!-- Dynamically Populated by JavaScript -->
+</div>
+
+<!-- MAIN STAGE -->
+<div class="stage-container">
+  <div class="frame-wrapper desktop" id="frameWrapper">
+    <iframe id="prototypeFrame" src="01_web_storefront/02_dynamic_city_homepage_mumbai/code.html"></iframe>
+  </div>
+</div>
+
+<script>
+  // FLOW DEFINITIONS & SCREENS
+  const flows = {
+    storefront: {
+      defaultVp: 'desktop',
+      steps: [
+        { label: '1. City Gateway', src: '01_web_storefront/01_location_selection_gateway_modal/code.html' },
+        { label: '2. Dynamic Home', src: '01_web_storefront/02_dynamic_city_homepage_mumbai/code.html' },
+        { label: '3. Cakes Catalog', src: '01_web_storefront/03_celebration_cakes_in_mumbai_plp/code.html' },
+        { label: '4. Cake Customizer', src: '01_web_storefront/04_belgian_truffle_cake_pdp_customizer/code.html' },
+        { label: '5. Cart Drawer', src: '01_web_storefront/05_cart_celebration_add_on_drawer/code.html' },
+        { label: '6. Gifting Checkout', src: '01_web_storefront/06_celebration_gifting_checkout/code.html' },
+        { label: '7. Live Order Tracker', src: '01_web_storefront/07_live_order_surprise_tracker/code.html' }
+      ]
+    },
+    auth: {
+      defaultVp: 'desktop',
+      steps: [
+        { label: '1. Web Customer Login (WhatsApp OTP)', src: '00_authentication/01_web_customer_login/code.html' },
+        { label: '2. Web Staff & Fleet Login (Email / Auto-Resolve)', src: '00_authentication/02_web_staff_fleet_login/code.html' },
+        { label: '3. Mobile Customer Login', src: '00_authentication/03_mobile_customer_login/code.html' },
+        { label: '4. Mobile Staff & Fleet Login', src: '00_authentication/04_mobile_staff_fleet_login/code.html' }
+      ]
+    },
+    admin: {
+      defaultVp: 'desktop',
+      steps: [
+        { label: 'Master Interactive Admin Hub', src: '02_web_admin_dashboard/08_web_admin_interactive_prototype_hub/code.html' },
+        { label: 'Operations KPI Hub', src: '02_web_admin_dashboard/01_super_admin_operations_overview_kpi_hub/code.html' },
+        { label: 'Blind Partner Dispatch Desk', src: '02_web_admin_dashboard/02_the_blind_partner_dispatch_desk/code.html' },
+        { label: 'City Pricing Matrix', src: '02_web_admin_dashboard/03_dynamic_city_pincode_pricing_matrix/code.html' },
+        { label: 'Partner Bakery Directory', src: '02_web_admin_dashboard/04_partner_bakery_directory_onboarding_desk/code.html' },
+        { label: 'Customer 360° CRM', src: '02_web_admin_dashboard/05_customer_360_directory_profile_view/code.html' },
+        { label: 'Occasions Calendar', src: '02_web_admin_dashboard/06_celebration_occasion_calendar_auto_reminders/code.html' },
+        { label: 'Loyalty & Feedback', src: '02_web_admin_dashboard/07_loyalty_rewards_customer_feedback_desk/code.html' }
+      ]
+    },
+    rider: {
+      defaultVp: 'mobile',
+      steps: [
+        { label: '1. Rider Fragile Inspection', src: '03_delivery_partner_app/01_rider_pickup_fragile_cake_inspection/code.html' },
+        { label: '2. Live Route & Handover Proof', src: '03_delivery_partner_app/02_turn_by_turn_navigation_handover/code.html' }
+      ]
+    }
+  };
+
+  let currentFlow = 'storefront';
+  let currentStepIdx = 1; // default to Home
+
+  function switchFlow(flowName) {
+    currentFlow = flowName;
+    currentStepIdx = 0;
+
+    // Update flow buttons
+    document.querySelectorAll('.flow-btn').forEach((btn, idx) => {
+      btn.classList.toggle('active', btn.getAttribute('onclick').includes(flowName));
+    });
+
+    // Set default viewport for this flow
+    if (flows[flowName].defaultVp) {
+      setViewport(flows[flowName].defaultVp);
+    }
+
+    renderStepper();
+    loadStep(0);
+  }
+
+  function renderStepper() {
+    const stepper = document.getElementById('stepperBar');
+    stepper.innerHTML = '';
+    const steps = flows[currentFlow].steps;
+
+    steps.forEach((step, idx) => {
+      const pill = document.createElement('button');
+      pill.className = 'step-pill' + (idx === currentStepIdx ? ' active' : '');
+      pill.textContent = step.label;
+      pill.onclick = () => loadStep(idx);
+      stepper.appendChild(pill);
+    });
+  }
+
+  function loadStep(idx) {
+    currentStepIdx = idx;
+    const step = flows[currentFlow].steps[idx];
+    document.getElementById('prototypeFrame').src = step.src;
+
+    // Update active pill
+    document.querySelectorAll('.step-pill').forEach((pill, i) => {
+      pill.classList.toggle('active', i === idx);
+    });
+  }
+
+  function setViewport(vp) {
+    const wrapper = document.getElementById('frameWrapper');
+    wrapper.className = 'frame-wrapper ' + vp;
+
+    document.querySelectorAll('.vp-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('onclick').includes(vp));
+    });
+  }
+
+  // Initial load
+  switchFlow('storefront');
+  loadStep(1); // Start on Home
+</script>
+
+</body>
+</html>

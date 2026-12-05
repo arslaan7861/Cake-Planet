@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts */
+  --font-serif: var(--font-playfair, "Playfair Display", Georgia, serif);
+  --font-sans: var(--font-jakarta, "Plus Jakarta Sans", system-ui, sans-serif);
+  --font-display: var(--font-playfair, "Playfair Display", Georgia, serif);
+  --font-body: var(--font-jakarta, "Plus Jakarta Sans", system-ui, sans-serif);
+
+  /* Colors - Core Cake Planet Atelier Palette */
+  --color-primary: #971739;
+  --color-primary-container: #b8324f;
+  --color-primary-fixed: #ffd9dc;
+  --color-primary-fixed-dim: #ffb2ba;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffdbdd;
+  --color-on-primary-fixed: #400011;
+  --color-on-primary-fixed-variant: #8e0d32;
+
+  --color-surface: #fdf9f1;
+  --color-surface-container: #f1ede6;
+  --color-surface-container-low: #f7f3eb;
+  --color-surface-container-high: #ece8e0;
+  --color-surface-container-highest: #e6e2da;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-variant: #e6e2da;
+  --color-surface-bright: #fdf9f1;
+  --color-surface-dim: #dddad2;
+  --color-surface-tint: #af2b49;
+
+  --color-on-surface: #1c1c17;
+  --color-on-surface-variant: #584143;
+  --color-outline: #8b7073;
+  --color-outline-variant: #dfbfc1;
+
+  --color-secondary: #3c6848;
+  --color-secondary-container: #bdeec6;
+  --color-secondary-fixed: #bdeec6;
+  --color-secondary-fixed-dim: #a2d2ab;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #244f32;
+  --color-on-secondary-fixed: #00210d;
+  --color-on-secondary-fixed-variant: #244f32;
+
+  --color-tertiary: #664800;
+  --color-tertiary-container: #855e00;
+  --color-tertiary-fixed: #ffdea8;
+  --color-tertiary-fixed-dim: #f2be5e;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #ffdfaa;
+  --color-on-tertiary-fixed: #271900;
+  --color-on-tertiary-fixed-variant: #5e4200;
+
+  --color-background: #fdf9f1;
+  --color-foreground: #1c1c17;
+  --color-card: #ffffff;
+  --color-card-foreground: #1c1c17;
+  --color-popover: #fdf9f1;
+  --color-popover-foreground: #1c1c17;
+  --color-muted: #f1ede6;
+  --color-muted-foreground: #584143;
+  --color-accent: #ffd9dc;
+  --color-accent-foreground: #971739;
+  --color-destructive: #ba1a1a;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #dfbfc1;
+  --color-input: #dfbfc1;
+  --color-ring: #971739;
+
+  /* Culinary & Dietary Badging Tokens */
+  --color-dietary-eggless: #1e7e4e;
+  --color-dietary-eggless-bg: #e8f5ee;
+  --color-dietary-egg: #c46210;
+  --color-dietary-egg-bg: #fef3eb;
+  --color-dietary-gold: #b5882d;
+  --color-dietary-gold-bg: #fff9eb;
+  --color-dietary-gold-border: rgba(181, 136, 45, 0.4);
+  --color-logistics-transit: #4a607a;
+  --color-logistics-transit-bg: #eef2f6;
+
+  /* Parchment Hairlines & Cocoa Solids */
+  --color-cocoa-solid: #2a1e17;
+  --color-cocoa-espresso: #453429;
+  --color-cocoa-dust: #786557;
+  --color-parchment-border: rgba(69, 52, 41, 0.08);
+  --color-parchment-border-focus: rgba(69, 52, 41, 0.14);
+
+  /* Shadows - Ambient Cocoa Diffusions */
+  --shadow-cocoa-card: 0 8px 24px -4px rgba(42, 30, 23, 0.06), 0 2px 6px -1px rgba(42, 30, 23, 0.04);
+  --shadow-cocoa-hover: 0 16px 36px -6px rgba(42, 30, 23, 0.10), 0 4px 12px -2px rgba(42, 30, 23, 0.05);
+  --shadow-cocoa-modal: 0 -8px 32px 0 rgba(42, 30, 23, 0.08), 0 20px 48px -8px rgba(42, 30, 23, 0.15);
+  --shadow-raspberry-glow: 0 8px 20px -4px rgba(184, 50, 79, 0.35);
+
+  /* Border Radii */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+  --radius-full: 9999px;
+}
+
+:root {
+  --background: #fdf9f1;
+  --foreground: #1c1c17;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Global Scrollbar Policy: no background/track, no arrows, visible only on hover */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: rgba(69, 52, 41, 0.25) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 4px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(69, 52, 41, 0.25);
+}
+
+*:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(69, 52, 41, 0.45);
+}

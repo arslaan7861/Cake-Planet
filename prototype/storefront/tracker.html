@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>WEB - Customer - 07 - Live Order &amp; Surprise Tracker</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#fdf9f1","secondary-fixed":"#bdeec6","inverse-primary":"#ffb2ba","surface-container":"#f1ede6","on-secondary":"#ffffff","on-secondary-fixed-variant":"#244f32","primary":"#971739","primary-container":"#b8324f","background":"#fdf9f1","on-surface-variant":"#584143","tertiary":"#664800","surface-tint":"#af2b49","outline":"#8b7073","inverse-surface":"#31302b","on-tertiary-fixed-variant":"#5e4200","error-container":"#ffdad6","primary-fixed-dim":"#ffb2ba","surface-container-high":"#ece8e0","on-background":"#1c1c17","surface-variant":"#e6e2da","secondary":"#3c6848","on-tertiary-fixed":"#271900","on-tertiary-container":"#ffdfaa","on-primary-container":"#ffdbdd","on-primary":"#ffffff","on-primary-fixed-variant":"#8e0d32","outline-variant":"#dfbfc1","on-surface":"#1c1c17","secondary-container":"#bdeec6","tertiary-container":"#855e00","inverse-on-surface":"#f4f0e8","on-primary-fixed":"#400011","surface-container-highest":"#e6e2da","on-secondary-container":"#426e4e","surface-bright":"#fdf9f1","surface-container-low":"#f7f3eb","error":"#ba1a1a","tertiary-fixed-dim":"#f2be5e","on-secondary-fixed":"#00210d","primary-fixed":"#ffd9dc","on-tertiary":"#ffffff","tertiary-fixed":"#ffdea8","secondary-fixed-dim":"#a2d2ab","surface-container-lowest":"#ffffff","on-error":"#ffffff","surface-dim":"#dddad2","on-error-container":"#93000a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-md":"1rem","margin":"3rem","space-xl":"2.5rem","gutter":"1.5rem","margin-mobile":"1.25rem","space-xs":"0.25rem","gutter-mobile":"1rem","space-lg":"1.5rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"display-md":["Playfair Display"],"price-numeral":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg":["Playfair Display"],"headline-lg":["Playfair Display"],"body-sm":["Plus Jakarta Sans"],"headline-md":["Playfair Display"],"label-md":["Plus Jakarta Sans"],"display-lg-mobile":["Playfair Display"],"headline-sm":["Playfair Display"],"body-md":["Plus Jakarta Sans"],"display-md-mobile":["Playfair Display"],"title-md":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"]},fontSize:{"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.08em","fontWeight":"700"}],"display-md":["44px",{"lineHeight":"52px","letterSpacing":"-0.015em","fontWeight":"600"}],"price-numeral":["22px",{"lineHeight":"28px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["17px",{"lineHeight":"26px","fontWeight":"400"}],"display-lg":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["26px",{"lineHeight":"34px","fontWeight":"500"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.04em","fontWeight":"600"}],"display-lg-mobile":["38px",{"lineHeight":"46px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["22px",{"lineHeight":"28px","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-md-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["18px",{"lineHeight":"26px","fontWeight":"600"}],"title-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-28 max-w-[1360px] mx-auto px-margin-mobile lg:px-margin flex flex-col justify-between py-space-xs"><div class="flex items-center justify-between gap-space-md h-16"><div class="flex items-center gap-space-lg flex-shrink-0"><a class="flex items-center gap-space-sm group" data-path="dynamic-city-homepage-mumbai" href="#"><img alt="Cake Planet Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YuPiJwcWDCnFKfg-8-FYomsdTYKKiUZ8w5-rvvzOckORsRd5O64n3lXr-a1yJCVNAGEievlSK0a8MfqVaaoPgRn2qChZ7ojj-kFiAQ-9C2l1Ypq9nh_Wlm60JyRYthIDABRp-EB42OABRItEx-bHMMo1pFQHq1tGOPWvsub0_t3z09ZJZ9md7_pk4gvZoYEKYh-PVp7cE-I1jRPywFFfV0mDBIp-K2nbM3QlqHw"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">Cake Planet</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Haute Pâtisserie &amp; Atelier</span></div></a><button class="hidden xl:flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-all duration-200 text-left cursor-pointer"><span class="material-symbols-outlined text-[18px] text-primary">pin_drop</span><div class="flex flex-col"><span class="font-label-sm text-[10px] uppercase text-on-surface-variant leading-none">Delivering to</span><span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-0.5 leading-tight">Mumbai, Bandra West <span class="text-primary text-[11px] font-normal underline ml-1">Change</span><span class="material-symbols-outlined text-[16px]">expand_more</span></span></div></button></div><div class="flex-1 max-w-lg mx-space-md hidden md:block"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left- space-md text-on-surface-variant pointer-events-none text-[20px]">search</span><input class="w-full h-11 pl-10 pr-space-md rounded-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 shadow-[inset_0_1px_3px_rgba(69,52,41,0.06)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search Belgian truffle, croissants, macarons, custom cakes..." type="text"></div></div><div class="flex items-center gap-space-md flex-shrink-0"><label class="hidden lg:flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-secondary-container/40 cursor-pointer transition-colors"><span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span><span class="font-label-md text-label-md text-on-secondary-container whitespace-nowrap">100% Eggless</span><input class="sr-only peer" type="checkbox"><div class="w-8 h-4.5 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-secondary after:border-surface after:border after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-secondary-fixed relative"></div></label><div class="flex items-center gap-space-xs"><button class="hidden sm:flex items-center gap-1 px-space-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors"><span class="font-semibold">₹ INR</span><span class="text-[11px] text-on-surface-variant">(Mumbai)</span></button><a class="flex items-center gap-space-xs px-space-md h-10 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" data-path="cart-and-celebration-add-on-drawer" href="#"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="hidden sm:inline font-price-numeral text-[13px]">2 items • ₹2,450</span></a><div class="flex items-center ml-space-xs pl-space-xs"><a class="block rounded-full ring-2 ring-primary/20 hover:ring-primary transition-all" data-path="live-order-and-surprise-tracker" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQz2wOJZkAbCv3-jUFw33LAJEIxTLoFrUouxJ-4cjoZimurqNH2xN2dSgb7Ax5epuL_1kr4b6JvRvhfwJaAQwuf0hL0QSGG_hEqKeg9c6QREK1JtxSg2_dkZGbF--m1q-9_E0NryGrb2SQiKvHkDZGme5VvFrIndjyvqBvmMN8OEKbiovR9L7PwQGetHvpx89cved45XLAkUK1lXBmaPlce6Bv3AzKduNnKAhg_uU"></a></div></div></div></div><nav class="flex items-center justify-between overflow-x-auto h-10 -mx-margin-mobile px-margin-mobile lg:-mx-margin lg:px-margin gap-space-lg" data-active-classes="text-primary font-bold border-b-2 border-primary"><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="dynamic-city-homepage-mumbai" href="#">Home</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="celebration-cakes-in-mumbai-plp" href="#">Celebration Cakes</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="designer-tiers" href="product.html">Designer Tiers</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="cart-and-celebration-add-on-drawer" href="#">Cart &amp; Checkout</a><a class="font-label-md text-label-md whitespace-nowrap pb-1 text-primary font-bold border-b-2 border-primary" data-path="live-order-and-surprise-tracker" href="#">Live Order Tracking</a></nav></div></header><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow Orbs -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/4 w-96 h-96 bg-primary-fixed/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-48 right-10 w-80 h-80 bg-secondary-fixed/20 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Main Container -->
+<div class="max-w-[1360px] mx-auto px-margin-mobile lg:px-margin pt-space-md pb-space-xl">
+<!-- Breadcrumb & Top Meta Navigation -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors flex items-center gap-1" data-path="celebration-cakes-in-mumbai-plp" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Atelier Orders</span>
+</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">Dispatch Dossier #CP-9042</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+            Live Kitchen Feed Active
+          </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Bandra West Hub • Slot #04</span>
+</div>
+</div>
+<!-- Hero Celebration Header Status Card -->
+<section class="relative w-full rounded-2xl bg-surface-container p-space-md lg:p-space-xl shadow-md overflow-hidden mb-space-lg">
+<div class="absolute top-0 right-0 w-80 h-full bg-gradient-to-l from-primary/10 via-primary/5 to-transparent pointer-events-none hidden md:block"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<!-- Left: Narrative & Status -->
+<div class="max-w-2xl space-y-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs mb-space-xs">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm">
+                Order <strong class="text-primary font-bold">#CP-9042</strong>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm uppercase tracking-wider shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">cake</span>
+                In the Kitchen • Baking Batch #4
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                100% Eggless Certified
+              </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight">
+              Sarah’s 25th Birthday Truffle Cake is Being Handcrafted
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+              Our master pâtissier in Bandra is personally tempering 70% Callebaut dark ganache. Every gold foil inscription is individually sculpted for your midnight surprise moment.
+            </p>
+<!-- Destination & Surprise Safeguard Pill Banner -->
+<div class="pt-space-xs flex flex-col sm:flex-row sm:items-center gap-space-sm">
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm bg-surface-container-lowest px-space-md py-2.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span>Delivering to <strong>Rahul Sharma</strong> • Perry Cross Road, Bandra West</span>
+</div>
+<div class="inline-flex items-center gap-2 bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-2.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-[18px]">volume_off</span>
+<span class="font-label-md text-label-md">Surprise Mode: Doorbell Silenced • Discreet Doorstep Call</span>
+</div>
+</div>
+</div>
+<!-- Right: Countdown Meter & ETA Callout -->
+<div class="w-full lg:w-80 flex-shrink-0 bg-surface-container-lowest p-space-md rounded-xl shadow-md text-on-surface space-y-space-sm">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container-highest">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Arrival Target</span>
+<span class="font-label-md text-label-md text-primary font-bold">Midnight Window</span>
+</div>
+<div class="space-y-1">
+<span class="font-title-lg text-title-lg text-on-surface block leading-tight">Tomorrow, 11:45 PM</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Insulated thermal hatbox dispatch scheduled at 11:15 PM</p>
+</div>
+<!-- Visual Ring / Progress Metric -->
+<div class="pt-space-xs flex items-center gap-space-md bg-surface-container-low p-space-sm rounded-lg">
+<div class="relative w-12 h-12 flex-shrink-0 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewBox="0 0 48 48">
+<circle class="text-surface-variant" cx="24" cy="24" fill="transparent" r="18" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary" cx="24" cy="24" fill="transparent" r="18" stroke="currentColor" stroke-dasharray="113" stroke-dashoffset="68" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-[18px] text-primary">schedule</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface leading-tight">14h 22m</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">until midnight reveal</span>
+</div>
+</div>
+<div class="text-center pt-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                Direct Van Escort Guaranteed
+              </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Grid Content: Left Timeline Dossier & Right Telemetry/Map -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Culinary Stepper (7 Cols) -->
+<div class="lg:col-span-7 space-y-space-md">
+<!-- Atelier Master Culinary Timeline -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md lg:p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-md border-b border-surface-container">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold block mb-1">Live Craftsmanship Dossier</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">5-Stage Atelier Progression</h2>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[24px]">oven_gen</span>
+</div>
+<!-- Stepper Container -->
+<div class="relative pl-6 lg:pl-8 space-y-space-lg">
+<!-- Step Connecting Continuous Vertical Line -->
+<div class="absolute left-3 lg:left-4 top-3 bottom-6 w-0.5 bg-surface-container-highest"></div>
+<!-- STEP 1: COMPLETED -->
+<div class="relative flex items-start gap-space-md group">
+<div class="absolute -left-6 lg:-left-8 top-0 w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm ring-4 ring-surface-container-lowest z-10">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex-1 bg-surface-container-low/60 p-space-md rounded-xl">
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Stage 1: Recipe Queued &amp; Ingredients Measured</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Today, 4:15 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">
+                    Callebaut Single-Origin 70% dark chocolate discs and fresh A2 cream batches verified by Quality Chef Antoine. Order entered production slot #04.
+                  </p>
+<div class="flex items-center gap-space-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px] uppercase font-bold">Passed Lab QA</span>
+<span class="text-on-surface-variant font-body-sm text-[11px]">• Inspected by Sous-Chef Dev</span>
+</div>
+</div>
+</div>
+<!-- STEP 2: ACTIVE (IN THE HEARTH OVEN) -->
+<div class="relative flex items-start gap-space-md">
+<div class="absolute -left-6 lg:-left-8 top-0 w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md ring-4 ring-surface-container-lowest z-10 animate-pulse">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+</div>
+<div class="flex-1 bg-surface-container p-space-md rounded-xl shadow-md relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary font-bold">Stage 2: In the Hearth Oven — Baking Fresh Sponge</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Active Now</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-space-sm font-medium">
+                    "70% Callebaut cocoa crumb currently cooling in Bandra West Atelier hearth racks after a gentle 32-minute slow bake."
+                  </p>
+<!-- Atelier Photo Feed Inset -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-xs mb-space-sm">
+<div class="sm:col-span-2 relative h-36 rounded-lg overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Close up artisanal chocolate cake sponge cooling on French brass wire rack in luxury pastry atelier kitchen warm golden hour lighting dusted with cocoa powder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1z6LY0yP88cuzf-lIyx4eG12NXu2flcWAU4aFkKl8JNyM5ga46x-GDu5Yir1IVp3ToG1t60_oDHb02N-aMJVnG4zAbmqepT8DzLxRLLL1MFqwK6Cv9ylPZyjfCiLbZzdTi6iFLDozx0U2tKk6Oac6IRLqJ4NmLb9zs1B7mnyxiqc-_B_dzexjol9-SYXw1j10_tMZ4SbuvdSNgAEL6O-EC0n-RQYBAHvmLy5-JEw">
+<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-[10px] backdrop-blur-sm">
+                        Live Kitchen Cam #2
+                      </div>
+</div>
+<div class="flex flex-col justify-between bg-surface-container-lowest p-space-xs rounded-lg text-on-surface">
+<div>
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant block">Oven Core Temp</span>
+<span class="font-title-md text-title-md text-primary font-bold">168°C</span>
+</div>
+<div>
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant block">Rest Timer</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">18 mins</span>
+</div>
+<div class="text-[11px] text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Moist crumb locked
+                      </div>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[12px] pt-space-xs border-t border-surface-container-high">
+<span>Master Baker: <strong>Chef Rajesh M.</strong></span>
+<span>Next step begins in approx. 24 mins</span>
+</div>
+</div>
+</div>
+<!-- STEP 3: UPCOMING -->
+<div class="relative flex items-start gap-space-md opacity-85">
+<div class="absolute -left-6 lg:-left-8 top-0 w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest z-10">
+<span class="material-symbols-outlined text-[16px]">draw</span>
+</div>
+<div class="flex-1 bg-surface-container-low p-space-md rounded-xl">
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+<span class="font-title-md text-title-md text-on-surface font-medium">Stage 3: Artisanal Frosting &amp; 24k Gold Inscription</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Scheduled: 8:30 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Master calligrapher will hand-pipe customized script: <span class="font-serif italic text-primary font-semibold">“Happy 25th Birthday Sarah!”</span> onto edible Belgian white chocolate plaque, adorned with delicate 24k gold leaf flakes.
+                  </p>
+</div>
+</div>
+<!-- STEP 4: UPCOMING -->
+<div class="relative flex items-start gap-space-md opacity-80">
+<div class="absolute -left-6 lg:-left-8 top-0 w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest z-10">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+</div>
+<div class="flex-1 bg-surface-container-low p-space-md rounded-xl">
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+<span class="font-title-md text-title-md text-on-surface font-medium">Stage 4: Chilled Nitrogen Cloche Boxed &amp; Wax-Sealed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Scheduled: 10:15 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Secured in custom cylindrical hatbox insulated at 4°C with dry-gel pads. Includes luxury long-stem matches, gold sparkler candle, and archival embossed parchment tasting card.
+                  </p>
+</div>
+</div>
+<!-- STEP 5: UPCOMING -->
+<div class="relative flex items-start gap-space-md opacity-75">
+<div class="absolute -left-6 lg:-left-8 top-0 w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest z-10">
+<span class="material-symbols-outlined text-[16px]">electric_moped</span>
+</div>
+<div class="flex-1 bg-surface-container-low p-space-md rounded-xl">
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+<span class="font-title-md text-title-md text-on-surface font-medium">Stage 5: Cold-Chain Courier Out for Midnight Run</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dispatch: 11:15 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Van climate sensor locks active. Live GPS turn-by-turn tracking will activate on this page as the rider approaches Perry Cross Road for the surprise.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Surprise Instructions Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col sm:flex-row items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">visibility_off</span>
+</div>
+<div class="space-y-1 flex-1">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Sender’s Surprise Protection Shield</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                We know this is an unannounced midnight celebration. Our driver is strictly briefed: <strong>No horn, no doorbell, and unmarked delivery apron.</strong> Courier will discreetly ring Rahul’s phone once parked outside the gate.
+              </p>
+<div class="pt-space-xs flex items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-secondary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">shield</span> Recipient Alert Suppressed
+                </span>
+<span>• Sender Contact: +91 98200 XXXXX</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Map, Cold-Chain Telemetry & Concierge Actions (5 Cols) -->
+<div class="lg:col-span-5 space-y-space-md">
+<!-- Interactive Delivery Route Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Transit Geography</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Bandra Atelier to Perry Cross</h3>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 2.4 km • ~12 min
+              </span>
+</div>
+<!-- Stylized Map Container with data-location -->
+<div class="relative w-full h-64 rounded-xl overflow-hidden shadow-inner group">
+<div class="w-full h-full bg-cover bg-center" data-alt="Stylized architectural map preview of Bandra West Mumbai showing coastal roads Pali Hill and Perry Cross Road with subtle warm vintage tones and route path marker" data-location="Perry Cross Road, Bandra West, Mumbai, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvQOumhUSA1C9veGkyPt6m_mrbLLwNoxCR67SPb-5jfOX-phMSlRbnHj789Js0nnGyZfkLX-2fDEow3PZNIetOh1vMNxB8cE2lTlBIzq6GmdyYiE4XlEIfwpmNTyMDOtSlQdWG9UwtrNeWlfnwG4aCrfuABgw-wMoOBzPWt--lRyLNlB3YeX4946WvO_Wil56pFKRdU4_xBsQ2nXpmPzhYCCOO5FlLaoBCXos0x1g')"></div>
+<!-- Map Floating Overlays -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent pointer-events-none"></div>
+<!-- Dispatch Origin Badge -->
+<div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg shadow-md flex items-center gap-2 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-primary-fixed"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant leading-none">Origin Hub</span>
+<span class="font-label-md text-[12px] font-bold">Cake Planet Bandra Atelier</span>
+</div>
+</div>
+<!-- Recipient Destination Badge -->
+<div class="absolute bottom-3 left-3 right-3 bg-surface-container-lowest/95 backdrop-blur-md p-3 rounded-lg shadow-md flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">pin_drop</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant leading-none">Destination Target</span>
+<span class="font-label-md text-label-md font-bold">Perry Cross Rd, Near Jogger’s Park</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Gate Code: 2404</span>
+</div>
+</div>
+<!-- Cold-Chain Real-Time Telemetry Bar -->
+<div class="bg-surface-container-low p-space-sm rounded-xl space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">ac_unit</span>
+                  Cold-Chain Telemetry
+                </span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Optimal Climate</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant block">Box Internal Temp</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">4.2°C</span>
+<span class="text-[10px] text-on-surface-variant block">Target: 4°C – 8°C</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant block">Tamper Ribbon</span>
+<span class="font-title-md text-title-md text-secondary font-bold">100% Sealed</span>
+<span class="text-[10px] text-on-surface-variant block">Wax Seal #CP-88</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Gifting Controls & Actions Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm space-y-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold block">Celebration Concierge</span>
+<div class="space-y-space-xs">
+<!-- Primary Action: Direct Atelier Line -->
+<button class="w-full min-h-[50px] px-space-md rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Call Bandra Kitchen Concierge</span>
+</button>
+<!-- Shareable Tracking Link (Without Price) -->
+<button class="w-full min-h-[48px] px-space-md rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-2 cursor-pointer" onclick="navigator.clipboard?.writeText(window.location.href); this.querySelector('.copy-text').innerText='Copied to Clipboard!';">
+<span class="material-symbols-outlined text-[18px] text-primary">share</span>
+<span class="copy-text">Share Tracking with Family (Price Hidden)</span>
+</button>
+<!-- Download Blind Receipt -->
+<a class="w-full min-h-[48px] px-space-md rounded-full bg-transparent hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Download Gifting Certificate &amp; Care Dossier</span>
+</a>
+</div>
+<!-- Help & Gate Instructions WhatsApp Card -->
+<div class="mt-space-sm p-space-sm rounded-xl bg-secondary-container/30 flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px] flex-shrink-0 mt-0.5">chat</span>
+<div class="flex-1">
+<span class="font-label-md text-label-md font-bold block text-on-secondary-container">Need to update delivery instructions?</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-1">
+                  Update society gate pass, building wing, or alternate recipient phone number directly via WhatsApp.
+                </p>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline inline-flex items-center gap-0.5" href="#">
+                  Chat with Concierge on WhatsApp <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Cake Care & Slicing Protocol Teaser -->
+<div class="bg-surface-container-high rounded-2xl p-space-md space-y-space-xs">
+<div class="flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="font-label-md text-label-md uppercase">Pâtisserie Protocol</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">How to Enjoy Sarah’s Truffle Cake</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Keep the cake in its sealed hatbox until 20 minutes before cutting. Dip your chef knife in hot water and wipe dry between slices for mirror-clean chocolate edges.
+            </p>
+</div>
+</div>
+</div>
+<!-- Bottom Order Dossier Summary Strip -->
+<section class="mt-space-lg p-space-md lg:p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Square close-up profile of artisanal Belgian dark chocolate truffle celebration cake with glossy mirror glaze and edible gold leaf details on marble pedestal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlVkuWuKiohFVACNA-JuUm_owkUSj3LzKdoIlmWUYXDTRjOiJRPI3HaKZMVqHYeEGlbJn2wCkPlHTbyUCP_tl-qR2yFgFKNv7WH2GnayZUKBmaz20v4OG61LG_2YwE2Musz70HAeaDN0fwuWKzdfY7nEt8q_OYffPRl3S6EiDxy01YJVviiiVLZjT0x63drFxI85Zs9Ao6Bt3sfSsSTq0Adi2JtwIvDLMfLNR6QDk">
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Selected Confection</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Grand Cru Belgian Truffle Cake (1.5 kg • 10-12 Portions)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Plaque Inscription: “Happy 25th Birthday Sarah!” • Midnight Velvet Ribbon</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md w-full md:w-auto justify-end">
+<div class="text-right hidden sm:block">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Total Remittance Paid</span>
+<span class="font-price-numeral text-price-numeral text-on-surface">₹3,850</span>
+</div>
+<button class="px-space-md py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5 cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+<span>Support Dossier</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low text-on-surface mt-space-xl"><div class="max-w-[1360px] mx-auto px-margin-mobile lg:px-margin pt-space-xl pb-space-lg"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="lg:col-span-2 space-y-space-md"><div class="flex items-center gap-space-sm"><img alt="Cake Planet Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YuPiJwcWDCnFKfg-8-FYomsdTYKKiUZ8w5-rvvzOckORsRd5O64n3lXr-a1yJCVNAGEievlSK0a8MfqVaaoPgRn2qChZ7ojj-kFiAQ-9C2l1Ypq9nh_Wlm60JyRYthIDABRp-EB42OABRItEx-bHMMo1pFQHq1tGOPWvsub0_t3z09ZJZ9md7_pk4gvZoYEKYh-PVp7cE-I1jRPywFFfV0mDBIp-K2nbM3QlqHw"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">Cake Planet</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">International luxury confectionery atelier. Handcrafting bespoke celebratory centerpieces, French viennoiserie, and temperature-controlled gift parcels with physical bakery artistry.</p><div class="pt-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold block mb-space-xs">The Confection Gazette</span><div class="flex gap-space-xs max-w-sm"><input class="flex-1 h-11 px-space-md rounded-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Enter your correspondence email..." type="email"><button class="h-11 px-space-md rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-colors">Subscribe</button></div></div></div><div><span class="font-title-md text-title-md text-on-surface font-semibold block mb-space-md">Flagship Hubs</span><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">storefront</span><span>Mumbai Flagship Kitchen (Bandra)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">storefront</span><span>Delhi NCR Atelier (Mehrauli)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">storefront</span><span>Bengaluru Studio (Indiranagar)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">flight</span><span>Dubai Gifting Suite (DIFC)</span></li><li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">flight</span><span>London Partner Workshop (Mayfair)</span></li></ul></div><div><span class="font-title-md text-title-md text-on-surface font-semibold block mb-space-md">Dietary Promise</span><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Certified 100% Eggless Lab</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span>Valrhona &amp; Callebaut Single Origin</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-outline"></span><span>Cold-Chain Insulated Shipping</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Zero Artificial Preservatives</span></li><li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span><span>Gluten-Sensitive Pastry Range</span></li></ul></div><div><span class="font-title-md text-title-md text-on-surface font-semibold block mb-space-md">Concierge &amp; Care</span><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Private Cake Inscriptions</a></li><li><a class="hover:text-primary transition-colors" href="#">Midnight Delivery Scheduling</a></li><li><a class="hover:text-primary transition-colors" href="#">Corporate Gifting Inquiries</a></li><li><a class="hover:text-primary transition-colors" href="#">Care &amp; Slicing Instructions</a></li><li><a class="hover:text-primary transition-colors" href="#">Atelier Contact: concierge@cakeplanet.com</a></li></ul></div></div><div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2025 Cake Planet Pâtisserie S.A. All rights reserved. Registered artisan bakery license.</p><div class="flex items-center gap-space-lg"><a class="hover:text-primary transition-colors" href="#">Terms of Gastronomy</a><a class="hover:text-primary transition-colors" href="#">Cold-Chain Policy</a><a class="hover:text-primary transition-colors" href="#">Privacy &amp; Atelier Etiquette</a></div></div></div></footer>
+
+
+
+<script src="components/storefront-city-modal.js"></script><cake-storefront-city-modal></cake-storefront-city-modal>
+</body></html>
